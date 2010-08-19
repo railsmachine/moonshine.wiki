@@ -22,7 +22,7 @@ cap production vcs:install
 
 In addition, the server will need to be able to clone your repository. There are two main ways:
 
- * "Setup ssh-agent":http://github.com/guides/how-to-not-have-to-type-your-password-for-every-push and moonshine will magically bring your ssh keys with it when you deploy
+ * "Setup ssh-agent":http://github.com/guides/how-to-not-have-to-type-your-password-for-every-push and moonshine will "magically":http://unixwiz.net/techtips/ssh-agent-forwarding.html bring your ssh keys with it when you deploy
  * "Create an ssh key for the server's deploy user and setup it up as a deploy key on GitHub":http://help.github.com/deploy-keys/
 
 With these done, you can git commit and push your changes of @config/moonshine.yml@, and can then @cap deploy@ as normal.
