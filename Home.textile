@@ -4,5 +4,7 @@ Moonshine is an opensource configuration management and deployment system that f
 
 h2. Links
 
+
 * "RDoc":http://railsmachine.github.com/moonshine/
 * "Lighthouse":http://railsmachine.lighthouseapp.com/projects/27287-moonshine/overview
+* "Other Rails Machine Projects":http://railsmachine.com/projects
