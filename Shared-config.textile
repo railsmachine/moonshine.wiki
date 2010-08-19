@@ -1,0 +1,22 @@
+Often, certain files (@config/database.yml@, etc) are excluded from an
+application's SCM, but required to be present for deploy. We've abstracted
+this pattern with some Capistrano automation that goes great with Moonshine.
+
+For example, if you keep @config/database.yml@ out of your SCM, add the
+following line to your @config/moonshine.yml@:
+
+<pre>
+:shared_config:
+  - config/database.yml
+</pre>
+
+This file will then be automatically uploaded when you run @cap deploy:setup@
+and symlinked to @current/config/database.yml@ on each deploy.
+
+There are some extra cap tasks for working with these files manually, if needed:
+
+* cap shared_config:upload
+* cap shared_config:download
+* cap shared_config:symlink
+
+The old @local_config@ functionality is still supported, but @shared_config@ is recommended.
