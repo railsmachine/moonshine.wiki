@@ -1,0 +1,85 @@
+Moonshine is based on "Shadow Puppet":github.com/railsmachine/shadow_puppet, which in turn is based on "Puppet":http://reductivelabs.com/trac/puppet/wiki/DocumentationStart. All of the "Puppet types":http://reductivelabs.com/trac/puppet/wiki/TypeReference and options are valid, although the usage is slightly different and more Ruby-like in Moonshine/Shadow Puppet. 
+
+This page contains examples for various tasks you might want to do in your manifest.
+
+h4. Installing a package (via apt-get) or a gem
+
+<pre>
+package 'some_native_package', :ensure => :installed
+gem 'some-gem'
+</pre>
+
+h4.  Defining a Rake task to be run from cron
+
+<pre>
+cron 'Run some task at midnight',
+  :command => "/usr/bin/rake -f #{configuration[:deploy_to]}/current/Rakefile custom:task RAILS_ENV=#{ENV['RAILS_ENV']}", 
+  :user => configuration[:user],
+  :minute => 0, 
+  :hour => 0
+</pre>
+Any of the time options can be specified as, e.g. @'*/5'@ to run the task every five minutes. See the "docs":http://reductivelabs.com/trac/puppet/wiki/TypeReference#id347 for all available options.
+
+
+h4.  Create a mail alias to forward all mail for the @root@ and @rails@ users.
+
+<pre>
+%w( root rails ).each do |user|
+  mailalias user, :recipient => 'you@domain.com'
+end
+</pre>
+
+h4.  Configure a file with specific contents
+
+<pre>
+farm_config = <<-CONFIG
+  MOOCOWS = 3
+  HORSIES = 10
+CONFIG
+file '/etc/farm', :ensure => :directory
+file '/etc/farm/farm.conf', 
+  :content => farm_config,
+  :mode => '644',
+  :owner => configuration[:user],
+  :require => '/etc/farm'
+</pre>
+
+h4.  Rotate log files. Logs for Rails, MySQL, and Apache are rotated by default
+
+<pre>
+logrotate '/var/log/some_service.log', 
+  :options => ['weekly','rotate 7','missingok', 'compress'), 
+  :postrotate => '/etc/init.d/some_service restart'
+</pre>
+
+h4.  Build and install from source
+
+<pre>
+exec 'build foo',
+  :command => ['wget http://domain.com/foo.tgz',
+               'tar xzf foo.tgz',
+               'cd foo',
+               './configure',
+               'make',
+               'make install'].join(' && ')
+  :cwd => '/tmp',
+  :creates => '/usr/bin/foo'
+</pre>
+
+h4.  Only configure certain components on the 'testing' stage. 
+
+*Note:* This assumes you are using "capistrano-ext":http://github.com/jamis/capistrano-ext multistage functionality when deploying.
+
+<pre>
+# only configure a server a certain way on production:
+if deploy_stage == 'production'
+  configure( :mysql => {:bind_address => '123.123.123.123'})
+end
+
+def application_packages
+  # only run parts of a recipe on testing:
+  on_stage 'testing' do
+    file '/etc/motd', :ensure => :file, :content => "Welcome to the TEST server!"
+  end
+end
+</pre>
