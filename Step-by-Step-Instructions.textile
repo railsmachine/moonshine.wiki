@@ -336,3 +336,4 @@ h2. Questions
 * Is there a way I can get detailed outputs for errors?
 
 * What about gems that I've got in the vendor/gems folder? Right now, my spree app fails to deploy because it requires the HAML gem 2.1.0 which is in the /vendor/gems folder but not available over the internet.
+** One approach that works is to manually go into the config/gems.yml file and remove the gems that are in /vendors/gems/
