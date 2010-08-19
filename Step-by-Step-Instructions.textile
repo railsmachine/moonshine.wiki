@@ -191,3 +191,15 @@ Copy the key that is outputted and enter it into your github account which you c
 Alright, you've now completed step 1, which was getting the initial server ready.
 
 h2. Adding moonshine to your project & configuring it.
+
+In this step, you'll add the moonshine plugin to your project & configure it properly so it knows what you want it to do on your server.
+
+On your local machine, go to your rails project directory and add the plugin:
+
+<pre>ruby script/plugin install git://github.com/railsmachine/moonshine.git</pre>
+
+Add all the gems your project needs to your environment.rb file.
+
+Next, run the moonshine generator to create the necessary files:
+
+<pre>ruby script/generate moonshine</pre>
