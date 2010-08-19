@@ -6,5 +6,5 @@ h2. Links
 
 
 * "RDoc":http://railsmachine.github.com/moonshine/
-* "Lighthouse":http://railsmachine.lighthouseapp.com/projects/27287-moonshine/overview
+* "Newsgroup":http://groups.google.com/group/railsmachine-moonshine/topics
 * "Other Rails Machine Projects":http://railsmachine.com/projects
