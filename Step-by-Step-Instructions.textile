@@ -245,7 +245,7 @@ Once you've got your app configured, capify your app by running the following co
 
 <pre>capify .</pre>
 
-Now open config/deploy.rb and replace it's content with this:
+Now open config/deploy.rb and replace its content with this:
 
 <pre>server "blackbox", :app, :web, :db, :primary => true</pre>
 _Replace blackbox with the name you give your server in your ~/.ssh/config file._
