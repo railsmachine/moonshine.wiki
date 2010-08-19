@@ -1,0 +1,43 @@
+To update Moonshine to the latest and greatest, first check to see if Moonshine is installed in your application as a Git Submodule:
+
+bq. @git submodule | grep moonshine@
+
+If you see output like @2c5e8ea0151b6e9bcc780c7648993da1ea4eb48a vendor/plugins/moonshine@, then Moonshine is a submodule. If not, it's installed directly in your application's Git repository.
+
+h2. Updating the Moonshine Git Submodule
+
+To update the Moonshine submodule, first, enter the Moonshine plugin directory:
+
+bq. @cd vendor/plugins/moonshine@
+
+You'll then want to pull the latest updates from GitHub:
+
+bq. @git pull origin master@
+
+Then, change directories back to your @RAILS_ROOT@:
+
+bq. @cd -@
+
+You'll then want to commit and push these changes:
+
+bq. @git commit vendor/plugins/moonshine -m "updating moonshine"@
+
+bq. @git push origin master #or whatever branch you're working on@
+
+h2. Updating Moonshine without Submodules
+
+To update a non-submodule install of Moonshine, run the following to re-install the plugin from GitHub:
+
+bq. @ruby script/plugin install --force git://github.com/railsmachine/moonshine_god.git@
+
+You'll then want to commit and push these changes:
+
+bq. @git commit vendor/plugins/moonshine -m "updating moonshine"@
+
+bq. @git push origin master #or whatever branch you're working on@
+
+If you're using Subversion, a @svn commit vendor/plugins/moonshine -m "updating moonshine"@ will accomplish the same things.
+
+h2. Deploy!
+
+Once that's done, run a @cap deploy@ (or @cap production deploy@ if you're using capistrano-ext's multistage support), and the new Moonshine features should be applied to your Rails app?
