@@ -7,3 +7,4 @@ Get plugins for:
 * "ssh":http://github.com/railsmachine/moonshine_ssh
 * "vsftpd":http://github.com/railsmachine/moonshine_vsftpd
 * "WordPress":http://github.com/railsmachine/moonshine_wordpress
+* "XSendFile":http://github.com/railsmachine/moonshine_xsendfile
