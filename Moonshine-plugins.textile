@@ -5,3 +5,4 @@ Get plugins for:
 * "iptables":http://github.com/railsmachine/moonshine_iptables
 * "ssh":http://github.com/railsmachine/moonshine_ssh
 * "vsftpd":http://github.com/railsmachine/moonshine_vsftpd
+* "WordPress":http://github.com/railsmachine/moonshine_wordpress
