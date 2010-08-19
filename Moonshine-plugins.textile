@@ -3,6 +3,7 @@
 Get plugins for:
 * "ar_mailer":http://github.com/railsmachine/moonshine_ar_mailer
 * "astrails_safe (S3 backups)":http://github.com/railsmachine/moonshine_astrails_safe
+* "denyhosts":http://github.com/sborsje/moonshine_denyhosts
 * "geoip":http://github.com/railsmachine/moonshine_geoip
 * "god":http://github.com/railsmachine/moonshine_god
 * "iptables":http://github.com/railsmachine/moonshine_iptables
