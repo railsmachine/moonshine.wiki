@@ -135,6 +135,7 @@ As the output suggests, the next thing you should do is edit config/moonshine.ym
 h3. Edit config/moonshine.yml
 
 First give your app a name (such as your_app_name), pick where the files of your app will reside (by setting deploy_to) & tell moonshine where to grab your application from (by setting repository)
+
 <pre>
   :application: your_app_name
   :deploy_to: /srv/your_app_name
@@ -142,6 +143,7 @@ First give your app a name (such as your_app_name), pick where the files of your
 </pre>
 
 Note: if you are using subversion you will want to add the following:
+
 <pre>
   :scm: subversion
   :scm_username: svnuser
@@ -186,6 +188,7 @@ script/plugin install git://github.com/railsmachine/moonshine_ssh.git
 </pre>
 
 Now add these lines to your application manifest:
+
 <pre>
 configure({
   :ssh => { :port => 2222, :allow_users => ['rails'] },
@@ -223,6 +226,7 @@ The @application_packages@ method is a good place to define the custom component
 h4. Bootstrap rake tasks
 
 Moonshine allows you to define a rake task called moonshine:app:bootstrap that will be run after the first deployment. Create a rake file- @lib/tasks/bootstrap.rake@, for example- and add the task there:
+
 <pre>
 namespace :moonshine do
   namespace :app do
@@ -246,6 +250,7 @@ Once you've got your app configured, capify your app by running the following co
 Now open config/deploy.rb and replace its content with this:
 
 <pre>server "blackbox", :app, :web, :db, :primary => true</pre>
+
 _Replace blackbox with the name you give your server in your ~/.ssh/config file._
 
 Next, store the files to your repo and push it to your git repo:
