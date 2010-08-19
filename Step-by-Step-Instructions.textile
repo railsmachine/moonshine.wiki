@@ -259,3 +259,11 @@ Now save your file and from your terminal/command-line, run this command to gene
 <pre>
 rake moonshine:gems
 </pre>
+
+Like the comments say, if your gems depend on native packages, you need to specify it next with :apt. For example:
+
+<pre>
+:apt_gems:
+  :paperclip:
+    - imagemagick
+</pre>
