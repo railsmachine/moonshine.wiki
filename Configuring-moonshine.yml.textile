@@ -54,6 +54,8 @@ Timezone to use on the server. This can be set to any of the files in @/usr/shar
 :time_zone: UTC
 </pre>
 
+Note that Rails' time zone support expects your database, or your server, to be configured for UTC. MySQL will use the system time zone by default, so you should leave this as the default unless you have a compelling reason to change it (e.g. you haven't integrated time zone support in your app). Alternatively, you can set @configuration[:mysql][:default_time_zone]@ explicitly if you wish to have it set differently from the server for some reason.
+
 h4. Public asset directories
 
 Use :app_symlinks to setup directories under @public/@ that you want to persist across deployments. They'll be symlinked to the shared directory.
