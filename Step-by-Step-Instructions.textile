@@ -334,3 +334,5 @@ h2. Questions
 * When I put in "recipe :whatever" into the app/manifest/application_manifest.rb, is that the same as calling that method inside a file that sits somewhere in the the vendor/plugins/moonshine/lib/moonshine/manifest/rails directory?
 
 * Is there a way I can get detailed outputs for errors?
+
+* What about gems that I've got in the vendor/gems folder? Right now, my spree app fails to deploy because it requires the HAML gem 2.1.0 which is in the /vendor/gems folder but not available over the internet.
