@@ -157,17 +157,13 @@ You'll also probably want to uncomment the local_config section, which will uplo
   - config/database.yml
 </pre>
 
-See the [[moonshine.yml documentation|Configuring moonshine.yml]] for information on setting up self-signed SSL, changing the timezone, configuring Apache, Passenger, and MySQL.
+See the [[moonshine.yml documentation|Configuring moonshine.yml]] for information on setting up self-signed SSL, changing the timezone, configuring Apache, Passenger, MySQL, and more.
 
 Now save your file and from your terminal/command-line, run @rake moonshine:gems@ to generate a @config/gems.yml@ file, which will contain a list of gems that your app needs based on what you specified in @config/environment.rb@.
 
 h3. Edit app/manifests/application_manifest.rb
 
-In the application_manifest.rb, you'll specify a few things:
-
-# Which recipe(s) you want to use
-# Packages you haven't already specified
-# Any rake commands you want run the first time
+The application manifest is where all of the real customization of your server happens. Here you can define packages and gems to install, cron jobs, log rotation, mail aliases, configuration files, and more.
 
 h4. Recipes
 
@@ -217,7 +213,7 @@ You don't need to update this until after your first deployment since it's still
 
 h4. Additional configuration
 
-The @application_packages@ method is a good place to define packages, gems, cron jobs, log rotation, mail aliases- everything you need installed and configured on the server. There are lots of examples included in the comments of that file.
+The @application_packages@ method is a good place to define the custom components for your server. There are tons of examples in the comments, and more on the [[Puppet overview]] page.
 
 h4. Bootstrap rake tasks
 
