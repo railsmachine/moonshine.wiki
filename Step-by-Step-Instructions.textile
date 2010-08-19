@@ -282,7 +282,36 @@ In the application_manifest.rb, you'll specify a few things:
 
 h4. Recipes
 
-The file that is generated uses the default_stack recipe. What this means is it will install Apache, Passenger, MySQL, Rails, NTP, Cron & Postfix. Checkout vendor/plugins/moonshine/lib/moonshine/manifest/rails.rb to see the actual method. 
+The file that is generated uses the default_stack recipe. What this means is it will install Apache, Passenger, MySQL, Rails, NTP, Cron & Postfix. Checkout vendor/plugins/moonshine/lib/moonshine/manifest/rails.rb to see the actual method. For many apps, the default will work fine.
+
+TODO: Add instructions for what to have in place of the default_stack if I want to use sqlite as my database (if my app is really small).
+
+h4. Additional Packages
+
+If your app needs to have a package installed that hasn't been specified yet, this is the place to add it. For example, if your app uses BackgroundRB, you'd specify it here.
+
+TODO: Add example of how backgroundrb might be installed.
+
+h4. Run rake commands
+
+You might need to run a rake command after your app has been deployed to initial things. This might be the place to add it.
+
+TODO: Add example. Something I might want to do is do a mysql dump before I move forward... but this is just hypothetical.
+
+h3. Capify your project
+
+Once you've got your app configured, capify your app by running the following code while inside your rails app directory:
+
+<pre>capify .</pre>
+
+Now open config/deploy.rb and replace it's content with this:
+
+<pre>server "blackbox", :app, :web, :db, :primary => true</pre>
+_Replace blackbox with the name you give your server in your ~/.ssh/config file._
+
+Next, store the files to your repo and push it to your git repo:
+
+<pre>git add . && git commit -am "added moonshine" && git push</pre>
 
 
 h2. Questions
