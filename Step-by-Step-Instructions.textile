@@ -229,7 +229,7 @@ This should make an output like this:
 
 As the output suggests, the next thing you should do is edit config/moonshine.yml
 
-h3. Editing config/moonshine.yml
+h3. Edit config/moonshine.yml
 
 First give your app a name (such as your_app_name), pick where the files of your app will reside (by setting deploy_to) & tell moonshine where to grab your application from (by setting repository)
 <pre>
@@ -272,4 +272,11 @@ Like the comments say, if your gems depend on native packages, you need to speci
 
 Next, change Passenger & MySQL settings to suit your app & hardware. For example, on a 256MB ram box, you might lower the max_pool_size to 2 or increase it to 8 for 1GB ram server.
 
-h3. Editing app/manifests/application_manifest.rb
+h3. Edit app/manifests/application_manifest.rb
+
+In the application_manifest.rb, you'll specify a few things:
+
+# Which recipe(s) you want to use
+# Packages you haven't already specified
+# Any rake commands you want run the first time
+# Any additional configuration details.
