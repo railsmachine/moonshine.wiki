@@ -2,6 +2,7 @@
 
 Get plugins for:
 * "ar_mailer":http://github.com/railsmachine/moonshine_ar_mailer
+* "astrails_safe (S3 backups)":http://github.com/railsmachine/moonshine_astrails_safe
 * "god":http://github.com/railsmachine/moonshine_god
 * "iptables":http://github.com/railsmachine/moonshine_iptables
 * "memcached":http://github.com/railsmachine/moonshine_memcached
