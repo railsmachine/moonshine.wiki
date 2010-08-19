@@ -84,7 +84,19 @@ These should probably be left as is unless you need to add more for some reason.
 - config
 </pre>
 
-h4. Gem dependencies
+h4. Gem Sources
+
+Moonshine now includes @gemcutter.org@ as a gem source by default, and gives it priority over rubyforge. The defaults are illustrated here -- you can change or reorder them to your liking:
+
+<pre>
+:rubygems:
+  :sources:
+    - http://gemcutter.org
+    - http://gems.rubyforge.org
+    - http://gems.github.com
+</pre>
+
+h4. Gem Dependencies
 
 After specifying a gem with config.gem, run 'rake moonshine:gems' to update config/gems.yml. If the gem depends on native packages, tell Moonshine here. Moonshine automatically knows about dependencies for some common gems: curb,mysql,sqlite3-ruby,nokogiri,rmagick,paperclip,thoughtbot-paperclip,mini_magick,postgres
 
