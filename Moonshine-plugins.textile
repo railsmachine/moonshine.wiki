@@ -1,6 +1,7 @@
 "Overview of installing and creating Moonshine plugins":http://blog.railsmachine.com/articles/2009/05/06/moonshine-plugins-yo-dawg-i-put-a-plugin-in-your-plugin/
 
 Get plugins for:
+* "ar_mailer":http://github.com/railsmachine/moonshine_ar_mailer
 * "god":http://github.com/railsmachine/moonshine_god
 * "iptables":http://github.com/railsmachine/moonshine_iptables
 * "ssh":http://github.com/railsmachine/moonshine_ssh
