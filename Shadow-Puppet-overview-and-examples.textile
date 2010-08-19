@@ -1,6 +1,17 @@
 Moonshine is based on "Shadow Puppet":github.com/railsmachine/shadow_puppet, which in turn is based on "Puppet":http://reductivelabs.com/trac/puppet/wiki/DocumentationStart. All of the "Puppet types":http://reductivelabs.com/trac/puppet/wiki/TypeReference and options are valid, although the usage is slightly different and more Ruby-like in Moonshine/Shadow Puppet. 
 
-This page contains examples for various tasks you might want to do in your manifest.
+This page contains examples for various tasks you might want to do in your manifest. All of these should go into a recipe method that is called in your manifest, like so:
+
+<pre>
+def cron_tasks
+  # define cron jobs, example below.
+end
+recipe :cron_tasks
+</pre>
+
+You can also dump all of your configuration into the @application_methods@ method which is present in your @application_manifest@ by default.
+
+h2. Examples
 
 h4. Installing a package (via apt-get) or a gem
 
