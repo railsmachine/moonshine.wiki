@@ -1,0 +1,21 @@
+Adding a new gem to a Rails application managed by Moonshine is a three step process.
+
+h2. 1. Add gem to environment.rb
+
+<pre>
+...
+config.gem "my_cool_gem"
+...
+</pre>
+
+h2. 2. Update your config/gems.yml
+
+<pre>
+rake moonshine:gems
+</pre>
+
+This regenerate your config/gems.yml to reflect the gems in your environment.rb
+
+h2. 3. Deploy your application
+
+The next time you deploy your application Moonshine will ensure all gems specified in config/gems.yml are installed on your server.
