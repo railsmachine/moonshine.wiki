@@ -159,7 +159,7 @@ You'll also probably want to uncomment the local_config section, which will uplo
 
 See the [[moonshine.yml documentation|Configuring moonshine.yml]] for information on setting up self-signed SSL, changing the timezone, configuring Apache, Passenger, and MySQL.
 
-Now save your file and from your terminal/command-line, run this command to generate a /config/gems.yml file, which will contain a list of gems that your app needs (based on what you specified in config/environment.rb)
+Now save your file and from your terminal/command-line, run @rake moonshine:gems@ to generate a @config/gems.yml@ file, which will contain a list of gems that your app needs based on what you specified in @config/environment.rb@.
 
 h3. Edit app/manifests/application_manifest.rb
 
