@@ -203,3 +203,59 @@ Add all the gems your project needs to your environment.rb file.
 Next, run the moonshine generator to create the necessary files:
 
 <pre>ruby script/generate moonshine</pre>
+
+This should make an output like this:
+
+<pre>
+  After the Moonshine generator finishes don't forget to:
+
+  - Edit config/moonshine.yml
+  Use this file to manage configuration related to deploying and running the app: 
+  domain name, git repos, package dependencies for gems, and more.
+
+  - Edit app/manifests/application_manifest.rb
+  Use this to manage the configuration of everything else on the server:
+  define the server 'stack', cron jobs, mail aliases, configuration files 
+
+        create  app/manifests
+        create  app/manifests/templates
+        create  app/manifests/application_manifest.rb
+        exists  app/manifests/templates
+        create  app/manifests/templates/README
+        exists  config
+        create  config/moonshine.yml
+        create  config/gems.yml
+</pre>
+
+As the output suggests, the next thing you should do is edit config/moonshine.yml
+
+First give your app a name (such as your_app_name), pick where the files of your app will reside (by setting deploy_to) & tell moonshine where to grab your application from (by setting repository)
+<pre>
+:application: your_app_name
+:deploy_to: /srv/your_app_name
+:repository: git@github.com:username/your_app_name.git
+</pre>
+
+Next, if your app has directories in the public directory that need to stay persistent, uncomment this:
+
+<pre>
+:app_symlinks:
+  - uploads
+</pre>
+
+If you don't, the files will be removed every time you deploy since it gets the files from your git repo and it won't be there.
+
+You'll also probably want to uncomment the local_config section, which will upload your local copy of /config/database.yml to the server, while bypassing your git repo.
+
+<pre>
+:local_config:
+  - config/database.yml
+</pre>
+
+You probably want to leave the next section (:shared_children:) alone. It basically keeps everything the same.
+
+Now save your file and from your terminal/command-line, run this command to generate a /config/gems.yml file, which will contain a list of gems that your app needs (based on what you specified in config/environment.rb)
+
+<pre>
+rake moonshine:gems
+</pre>
