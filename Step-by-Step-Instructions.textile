@@ -46,7 +46,7 @@ ssh-keygen
 Next, we're going to copy your public key to your server so you can securely connect to it without having to enter your password. Again on your local machine, run:
 
 <pre>
-scp ~/.ssh/id_rsa.pub volcano:/home/rails/
+scp ~/.ssh/id_rsa.pub rails@123.123.123.123:/home/rails/
 </pre>
 
 Now on your server, run this:
