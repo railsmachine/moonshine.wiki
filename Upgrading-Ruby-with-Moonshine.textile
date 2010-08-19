@@ -10,3 +10,13 @@ The current options for the @:ruby:@ are:
 |@ree187@|Ruby Enterprise Edition 1.8.7-2010.01|
 |@mri@|The ruby version available in Ubuntu from @apt@|
 |@src187@|MRI 1.8.7-p249 compiled from source|
+
+h3. TODO - Test
+
+Adding your own custom version should be possible by setting @:ruby: my_custom_ruby@ and defining your own cap task in the @ruby@ namespace:
+
+bc. namespace :ruby do
+  task :my_custom_ruby do
+    # fetch, compile, whatever you need to do
+  end
+end
