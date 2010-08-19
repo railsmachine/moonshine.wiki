@@ -40,4 +40,4 @@ If you're using Subversion, a @svn commit vendor/plugins/moonshine -m "updating 
 
 h2. Deploy!
 
-Once that's done, run a @cap deploy@ (or @cap production deploy@ if you're using capistrano-ext's multistage support), and the new Moonshine features should be applied to your Rails app@
+Once that's done, run a @cap deploy@ (or @cap production deploy@ if you're using multistage support), and the new Moonshine features should be applied to your Rails app!

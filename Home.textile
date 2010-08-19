@@ -4,24 +4,24 @@ Moonshine is an opensource configuration management and deployment system that f
 
 h2. Getting Started With Moonshine
 
-* "Step-by-Step Instructions":http://github.com/railsmachine/moonshine/wiki/Step-by-Step-Instructions
-* "Adding Gems to your Application":http://github.com/railsmachine/moonshine/wiki/Adding-Gems
-* "Configuration with Moonshine":http://github.com/railsmachine/moonshine/wiki/Configuration-with-Moonshine
-* "Moonshine Plugins":http://github.com/railsmachine/moonshine/wiki/Moonshine-Plugins
-* "Shared Configuration Files":http://github.com/railsmachine/moonshine/wiki/Shared-Configuration-Files
-* "Updating Moonshine":http://github.com/railsmachine/moonshine/wiki/Updating-Moonshine
-* "Rails 3":http://github.com/railsmachine/moonshine/wiki/Rails-3
-* "Upgrading Ruby with Moonshine":http://github.com/railsmachine/moonshine/wiki/Upgrading-Ruby-with-Moonshine
-* "Moonshine and Capistrano":http://github.com/railsmachine/moonshine/wiki/Moonshine-and-Capistrano
-* "Migrating from Subversion to Git":http://github.com/railsmachine/moonshine/wiki/Migrating-from-Subversion-to-Git
+* [[First-time Tutorial | Tutorial]]
+* [[Adding Gems to your Application | Adding Gems]]
+* [[Configuring Moonshine | Configuration]]
+* [[Moonshine Plugins]]
+* [[Shared Configuration Files]]
+* [[Updating Moonshine]]
+* [[Rails 3]]
+* [[Upgrading Ruby with Moonshine]]
+* [[Moonshine and Capistrano]]
+* [[Migrating from Subversion to Git]]
 
 h2. Advanced Moonshine
 
-* "Multistage Deployments":http://github.com/railsmachine/moonshine/wiki/Multistage-Deployments
-* "Managing Additional Apache VirtualHosts":http://github.com/railsmachine/moonshine/wiki/Managing-additional-Apache-vhosts
-* "MySQL Root User Password":http://github.com/railsmachine/moonshine/wiki/MySQL-Root-User-Password
-* "Shadow Puppet":http://github.com/railsmachine/moonshine/wiki/Shadow-Puppet-overview-and-examples
-* "Debugging":http://github.com/railsmachine/moonshine/wiki/Debugging
+* [[Multistage Deployments]]
+* [[Managing Additional Apache VirtualHosts | Managing additional Apache vhosts]]
+* [[MySQL Root User Password]]
+* [[Shadow Puppet | Shadow Puppet overview and examples]]
+* [[Debugging]]
 
 h2. Other Resources
 
