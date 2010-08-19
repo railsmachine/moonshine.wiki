@@ -1,0 +1,12 @@
+Moonshine supports installing several versions of Ruby easily out of the box, according to the value of the @:ruby:@ key set in @config/moonshine.yml@. If you wish to upgrade or change the version installed when you initially deployed your server, it's as simple as:
+
+# Update the @:ruby:@ value in your config/moonshine.yml (see options below)
+# @cap staging ruby:upgrade    # test the installation, and test your app, on staging!@
+# @cap production ruby:upgrade@
+
+The current options for the @:ruby:@ are:
+
+|@ree@ (default)|Ruby Enterprise Edition 1.8.6-20090610|
+|@ree187@|Ruby Enterprise Edition 1.8.7-2010.01|
+|@mri@|The ruby version available in Ubuntu from @apt@|
+|@src187@|MRI 1.8.7-p249 compiled from source|
