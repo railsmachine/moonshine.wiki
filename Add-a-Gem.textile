@@ -45,7 +45,7 @@ recipe :application_packages
 
 h1. Native dependencies
 
-Moonshine keeps maintains a mapping of gems to native packages. You can find this in @lib/moonshine/manifest/rails/apt_gems.yml@.
+Moonshine maintains a mapping of gems to native packages. You can find this in @lib/moonshine/manifest/rails/apt_gems.yml@.
 
 If you to define extra mappings, you can update this locally in your @config/moonshine.yml@:
 
