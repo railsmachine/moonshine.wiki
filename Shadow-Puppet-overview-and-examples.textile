@@ -9,7 +9,7 @@ end
 recipe :cron_tasks
 </pre>
 
-You can also dump all of your configuration into the @application_methods@ method which is present in your @application_manifest@ by default.
+You can also dump all of your configuration into the @application_packages@ method which is present in your @application_manifest@ by default.
 
 h2. Examples
 
