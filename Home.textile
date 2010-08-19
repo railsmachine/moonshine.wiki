@@ -1,1 +1,8 @@
-Welcome to the moonshine wiki!
+h1. Moonshine
+
+Moonshine is an opensource configuration management and deployment system that follows the Rails way, simplifying server configuration, dependency management, and Rails application deployment, using Ruby and "Puppet":http://www.reductivelabs.com/projects/puppet/.
+
+h2. Links
+
+* "RDoc":http://railsmachine.github.com/moonshine/
+* "Lighthouse":http://railsmachine.lighthouseapp.com/projects/27287-moonshine/overview
