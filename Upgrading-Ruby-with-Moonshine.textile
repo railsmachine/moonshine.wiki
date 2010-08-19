@@ -4,7 +4,7 @@ Moonshine supports installing several versions of Ruby easily out of the box, ac
 # @cap staging ruby:upgrade    # test the installation, and test your app, on staging!@
 # @cap production ruby:upgrade@
 
-The current options for the @:ruby:@ are:
+The current options for the @:ruby:@ configuration key are:
 
 |@ree@ (default)|Ruby Enterprise Edition 1.8.6-20090610|
 |@ree187@|Ruby Enterprise Edition 1.8.7-2010.02|
