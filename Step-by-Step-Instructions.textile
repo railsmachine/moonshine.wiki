@@ -231,9 +231,9 @@ As the output suggests, the next thing you should do is edit config/moonshine.ym
 
 First give your app a name (such as your_app_name), pick where the files of your app will reside (by setting deploy_to) & tell moonshine where to grab your application from (by setting repository)
 <pre>
-:application: your_app_name
-:deploy_to: /srv/your_app_name
-:repository: git@github.com:username/your_app_name.git
+  :application: your_app_name
+  :deploy_to: /srv/your_app_name
+  :repository: git@github.com:username/your_app_name.git
 </pre>
 
 Next, if your app has directories in the public directory that need to stay persistent, uncomment this:
