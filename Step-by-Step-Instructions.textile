@@ -25,7 +25,7 @@ Give it sudo permissions
 visudo
 </pre>
 
-And add this below "root   ALL=(ALL) ALL":
+And add this below "root   ALL=(ALL) ALL"
 
 <pre>
 rails   ALL=(ALL) ALL
