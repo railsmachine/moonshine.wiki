@@ -291,6 +291,37 @@ Set the :only: to true if your entire site should be ssl protected. If you are s
   :self_signed: true
 </pre>
 
+When all is done, you might have a file that looks like this:
+
+<pre>
+  :ruby: ree
+  :application: yourapp
+  :user: rails
+  :group: rails
+  :ssl: 
+    :self_signed: true
+  :deploy_to: /srv/yourapp
+  :domain: yourapp.com
+  :repository: git@github.com:username/reponame.git
+  :app_symlinks:
+    - assets
+  :local_config:
+    - config/database.yml
+  :shared_children:
+  - system
+  - log
+  - pids
+  - config
+  :apt_gems:
+    :paperclip:
+      - imagemagick  
+  :passenger:
+    :max_pool_size: 3
+    :use_global_queue: true
+  :mysql:
+    :innodb_buffer_pool_size: 128M
+</pre>
+
 h3. Edit app/manifests/application_manifest.rb
 
 In the application_manifest.rb, you'll specify a few things:
