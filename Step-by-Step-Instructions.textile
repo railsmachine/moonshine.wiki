@@ -201,8 +201,6 @@ configure({
       '-A INPUT -p udp -m udp --dport 8000:10000 -j ACCEPT'
   ]}
 })
-plugin :iptables
-plugin :ssh
 recipe :iptables
 recipe :ssh
 </pre>
