@@ -29,7 +29,7 @@ cron 'Run some task at midnight',
   :minute => 0, 
   :hour => 0
 </pre>
-Any of the time options can be specified as, e.g. @'*/5'@ to run the task every five minutes. See the "docs":http://reductivelabs.com/trac/puppet/wiki/TypeReference#id347 for all available options.
+Any of the time options can be specified as, e.g. @'*/5'@ to run the task every five minutes. See the "Puppet documentation":http://docs.puppetlabs.com/guides/types/cron.html for all available options.
 
 
 h4.  Create a mail alias to forward all mail for the @root@ and @rails@ users.
