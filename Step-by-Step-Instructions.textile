@@ -213,7 +213,7 @@ You don't need to update this until after your first deployment since it's still
 
 h4. Additional configuration
 
-The @application_packages@ method is a good place to define the custom components for your server. There are tons of examples in the comments, and more on the [[Puppet overview]] page.
+The @application_packages@ method is a good place to define the custom components for your server. There are tons of examples in the comments, and more on the [[Shadow Puppet overview|shadow puppet overview and examples]] page.
 
 h4. Bootstrap rake tasks
 
