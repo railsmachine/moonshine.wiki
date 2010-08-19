@@ -1,0 +1,55 @@
+Many developers prefer to have a staging server that is configured very similar to, if not completely identical to, the production server. Capistrano provides multistage deployment through the [capistrano-ext gem](http://weblog.jamisbuck.org/2007/7/23/capistrano-multistage).
+
+h3. Stage Configuration
+
+Moonshine can be used with the capistrano-ext gem quite easily. Most of the deployment information for your server goes into @config/moonshine.yml@ so we can just keep the parts that change in @config/deploy.rb@ and the stage files under @config/deploy/@. For this example, we'll assume that there are two servers- production and staging. Our deploy files would only need to contain the following.
+
+*deploy.rb*
+<pre>
+set :stages, %w(staging production)
+require 'capistrano/ext/multistage'
+</pre>
+
+*deploy/production.rb*
+<pre>
+server "domain.com", :app, :web, :db, :primary => true
+</pre>
+
+*deploy/staging.rb*
+<pre>
+server "staging.domain.com", :app, :web, :db, :primary => true
+</pre>
+
+Now you can deploy to staging with @cap staging deploy@ or to production with @cap production deploy@.
+
+h3. Per-stage Manifest Configuration
+
+If you have settings that need to be different between your stages, you can use the following techniques.
+
+<pre>
+# only use configuration or plugins on a particular stage:
+if deploy_stage == 'production'
+  configure(:ssh => {:allow_users => ['rob','rails']})
+  plugin :ssh
+  recipe :ssh
+end
+
+# use different values depending on the stage
+configure( :mysql => { 
+  :extra => "bind-address = 10.0.0.#{deploy_stage == 'production' ? 10 : 20 }"
+})
+</pre>
+
+Within a recipe, you can use the [on_stage](http://railsmachine.github.com/moonshine/classes/Moonshine/Manifest.html#M000010) method:
+<pre>
+
+recipe custom
+  # configuration for every stage
+
+  on_stage :production do
+    # configure packages, crons, etc. for production only
+  end
+end
+recipe :custom
+
+</pre>
