@@ -313,6 +313,19 @@ Next, store the files to your repo and push it to your git repo:
 
 <pre>git add . && git commit -am "added moonshine" && git push</pre>
 
+h2. Step 3 - Deploy
+
+Once all the configuration is done, you'll see all your hard work pay off.
+
+First thing you'll do is setup the server. From your rails app root, run this:
+
+<pre>cap deploy:setup</pre>
+
+Once that is done, run this:
+
+<pre>cap deploy</pre>
+
+At this point, you should be done and your app should be live.
 
 h2. Questions
 
