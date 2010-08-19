@@ -1,6 +1,6 @@
 Moonshine supports installing several versions of Ruby easily out of the box, according to the value of the @:ruby:@ key set in @config/moonshine.yml@. If you wish to upgrade or change the version installed when you initially deployed your server, it's as simple as:
 
-# Update the @:ruby:@ value in your config/moonshine.yml (see options below)
+# Update the @:ruby:@ value in your @config/moonshine.yml@ (see options below)
 # @cap staging ruby:upgrade    # test the installation, and test your app, on staging!@
 # @cap production ruby:upgrade@
 
