@@ -1,4 +1,4 @@
-Many developers prefer to have a staging server that is configured very similar to, if not completely identical to, the production server. Capistrano provides multistage deployment through the [capistrano-ext gem](http://weblog.jamisbuck.org/2007/7/23/capistrano-multistage).
+Many developers prefer to have a staging server that is configured very similar to, if not completely identical to, the production server. Capistrano provides multistage deployment through the "capistrano-ext gem":http://weblog.jamisbuck.org/2007/7/23/capistrano-multistage.
 
 h3. Stage Configuration
 
@@ -40,7 +40,7 @@ configure( :mysql => {
 })
 </pre>
 
-Within a recipe, you can use the [on_stage](http://railsmachine.github.com/moonshine/classes/Moonshine/Manifest.html#M000010) method:
+Within a recipe, you can use the "on_stage":http://railsmachine.github.com/moonshine/classes/Moonshine/Manifest.html#M000010 method:
 <pre>
 
 recipe custom
