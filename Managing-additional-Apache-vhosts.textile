@@ -29,18 +29,14 @@ def blog_vhost
 </VirtualHost>
     VHOST
 
-file "/etc/apache2/sites-available/00_blog.domain.com",
-  :alias => '00_blog.domain.com',
-  :ensure => :present,
-  :content => static_vhost,
-  :notify => service("apache2"),
-  :require => file('/srv/blog.domain.com')
+  file "/etc/apache2/sites-available/00_blog.domain.com",
+    :alias => '00_blog.domain.com',
+    :ensure => :present,
+    :content => static_vhost,
+    :notify => service("apache2"),
+    :require => file('/srv/blog.domain.com')
 
-exec "a2ensite 00_blog.domain.com",
-  :command => "/usr/sbin/a2ensite 00_blog.domain.com",
-  :unless => "ls /etc/apache2/sites-enabled/blog.domain.com",
-  :require => [package("apache2-mpm-worker"),file('00_blog.domain.com')],
-  :notify => service("apache2")
+  a2ensite "00_blog.domain.com"
 end
 recipe :blog_vhost
 </pre>
