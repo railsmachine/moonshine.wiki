@@ -1,0 +1,23 @@
+Beyond doing the actual migration from subversion to git, there are a few steps you need to do to clue in moonshine to this fact.
+
+First, you need to update your @config/moonshine.yml@ to specify your using git now, and to point at your git repository:
+
+<pre>
+:scm: git
+:repository: git@github.com:yourusername/yourawesomeproject.git
+</pre>
+
+With that in place, you need to get the appropriate version control packages installed. There's a convenient capistrano task just for this:
+
+<pre>
+cap vcs:install
+</pre>
+
+... or if you are using a multistage setup:
+
+<pre>
+cap staging vcs:install
+cap production vcs:install
+</pre>
+
+With this done, you can git commit and push your changes of @config/moonshine.yml@, and can then @cap deploy@ as normal.
