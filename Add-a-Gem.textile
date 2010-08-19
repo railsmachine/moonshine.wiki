@@ -14,7 +14,7 @@ h2. 2. Update your config/gems.yml
 rake moonshine:gems
 </pre>
 
-This regenerate your config/gems.yml to reflect the gems in your environment.rb
+This will regenerate your config/gems.yml to reflect the gems in your environment.rb
 
 h2. 3. Deploy your application
 
