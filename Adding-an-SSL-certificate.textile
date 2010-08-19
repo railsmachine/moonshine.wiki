@@ -5,7 +5,8 @@ To create a self-signed certificate, follow the steps below. A self-signed certi
 Add this to your moonshine.yml:
 
 <pre>
-:ssl: true
+:ssl:
+  :self_signed:  true
 </pre>
 
 Save, commit, and deploy your app. That's all there is to it. If you want all requests to be redirected and served over self-signed SSL, it would look like this:
