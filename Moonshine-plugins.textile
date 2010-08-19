@@ -3,9 +3,11 @@
 Get plugins for:
 * "ar_mailer":http://github.com/railsmachine/moonshine_ar_mailer
 * "astrails_safe (S3 backups)":http://github.com/railsmachine/moonshine_astrails_safe
+* "geoip":http://github.com/railsmachine/moonshine_geoip
 * "god":http://github.com/railsmachine/moonshine_god
 * "iptables":http://github.com/railsmachine/moonshine_iptables
 * "memcached":http://github.com/railsmachine/moonshine_memcached
+* "mod_upload_progress":http://github.com/railsmachine/moonshine_upload_progress
 * "mod_xsendfile":http://github.com/railsmachine/moonshine_xsendfile
 * "Scout":http://github.com/railsmachine/moonshine_scout
 * "sphinx":http://github.com/railsmachine/moonshine_sphinx
