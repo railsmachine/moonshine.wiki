@@ -1,6 +1,6 @@
 Here is step by step directions to deploying your Rails app to a fresh Ubuntu server.
 
-h2. Step 1. Initial server setup (7 minute process)
+h2. Step 1. Initial server setup
 
 You'll need an Ubuntu box to get started. After the basic install you'll need to run a few commands to get the box ready.
 
@@ -190,7 +190,7 @@ Copy the key that is outputted and enter it into your github account which you c
 
 Alright, you've now completed step 1, which was getting the initial server ready.
 
-h2. Adding moonshine to your project & configuring it.
+h2. Step 2 - Adding moonshine to your project & configuring it.
 
 In this step, you'll add the moonshine plugin to your project & configure it properly so it knows what you want it to do on your server.
 
@@ -279,4 +279,16 @@ In the application_manifest.rb, you'll specify a few things:
 # Which recipe(s) you want to use
 # Packages you haven't already specified
 # Any rake commands you want run the first time
-# Any additional configuration details.
+
+h4. Recipes
+
+The file that is generated uses the default_stack recipe. What this means is it will install Apache, Passenger, MySQL, Rails, NTP, Cron & Postfix. Checkout vendor/plugins/moonshine/lib/moonshine/manifest/rails.rb to see the actual method. 
+
+
+h2. Questions
+
+* When is the default_recipe thing run? Is it when I do cap deploy:setup or cap deploy?
+
+* When I put in "recipe :whatever" into the app/manifest/application_manifest.rb, is that the same as calling that method inside a file that sits somewhere in the the vendor/plugins/moonshine/lib/moonshine/manifest/rails directory?
+
+* Is there a way I can get detailed outputs for errors?
