@@ -59,103 +59,7 @@ chmod 700 /home/rails/.ssh
 chmod 600 /home/rails/.ssh/authorized_keys
 </pre>
 
-It's a good practice to change the SSH port for your machine so that's what we're going to do next:
-
-<pre>
-nano /etc/ssh/sshd_config
-</pre>
-
-Change "Port 22" to "Port 2222" or a different number
-
-Save your file and close it (Ctrl+X, then Y and finally press enter-key)
-
-Okay, now it's time to setup IP Table Rules. 
-
-<pre>
-nano /etc/iptables.test.rules
-</pre>
-
-In this file, enter your iptable rules. Here's a decent I got from "http://articles.slicehost.com/assets/2007/9/4/iptables.txt":http://articles.slicehost.com/assets/2007/9/4/iptables.txt. IPTables are like your firewall so all info is provided without warrantee. It's your responsibility to use it wisely.
-
-<pre>
-  *filter
-
-
-  #  Allows all loopback (lo0) traffic and drop all traffic to 127/8 that doesn't use lo0
-  -A INPUT -i lo -j ACCEPT
-  -A INPUT -i ! lo -d 127.0.0.0/8 -j REJECT
-
-
-  #  Accepts all established inbound connections
-  -A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT
-
-
-  #  Allows all outbound traffic
-  #  You can modify this to only allow certain traffic
-  -A OUTPUT -j ACCEPT
-
-
-  # Allows HTTP and HTTPS connections from anywhere (the normal ports for websites)
-  -A INPUT -p tcp --dport 80 -j ACCEPT
-  -A INPUT -p tcp --dport 443 -j ACCEPT
-
-
-  #  Allows SSH connections
-  #
-  # THE -dport NUMBER IS THE SAME ONE YOU SET UP IN THE SSHD_CONFIG FILE
-  #
-  -A INPUT -p tcp -m state --state NEW --dport 2222 -j ACCEPT
-
-
-  # Allow ping
-  -A INPUT -p icmp -m icmp --icmp-type 8 -j ACCEPT
-
-
-  # log iptables denied calls
-  -A INPUT -m limit --limit 5/min -j LOG --log-prefix "iptables denied: " --log-level 7
-
-
-  # Reject all other inbound - default deny unless explicitly allowed policy
-  -A INPUT -j REJECT
-  -A FORWARD -j REJECT
-
-  COMMIT
-</pre>
-
-Save that file and close it. Then run this:
-
-<pre>
-iptables-restore < /etc/iptables.test.rules
-iptables-save > /etc/iptables.up.rules
-</pre>
-
-Now to make this info stay when you restart the server, run:
-
-<pre>
-nano /etc/network/interfaces
-</pre>
-
-And enter a line below the "iface lo inet loopback" line, as shown below:
-
-<pre>
-  ...
-  auto lo
-  iface lo inet loopback
-  pre-up iptables-restore < /etc/iptables.up.rules
-
-  # The primary network interface
-  ...
-</pre>
-
-Save & close that file and then run:
-
-<pre>
-  /etc/init.d/ssh reload
-</pre>
-
-Now it's time to do some stuff on your local machine to make it easy to connect with your server.
-
-On your local machine, open ~/.ssh/config file with textmate or your fav text editor:
+Let's make it easy to connect with your server. On your local machine, open ~/.ssh/config file with textmate or your fav text editor:
 
 <pre>
 mate ~/.ssh/config
@@ -165,24 +69,23 @@ and add your info using the template below:
 
 <pre>
 Host blackbox
-Hostname 123.123.123.123
-User rails
-Port 2222
+  Hostname 123.123.123.123
+  User rails
 </pre>
 
-_Don't forget to change your port number & IP as well as pick a name for your server that makes sense._
+_Don't forget to change your IP as well as pick a name for your server that makes sense._
 
 Save & close that file. Now you should be able to connect to your server by just typing:
 
 <pre>ssh blackbox</pre>
 
-Okay, we've got one final thing we need to get your initial server setup. That's getting your server access to your github account (which you don't need but most people have it so you should probably get one, even if it's just to contribute to open source stuff.)
+Okay, we've got one final thing we need to get your initial server setup- give your server access to your github account (which you don't need but most people have it so you should probably get one, even if it's just to contribute to open source stuff.)
 
-Once you've ssh'd into your server using the above command, generate your ssh key similar to how to you did it on your local machine:
+Once you've ssh'd into your server as the @rails@ user, generate your ssh key similar to how to you did it on your local machine:
 
 <pre>ssh-keygen</pre>
 
-It will ask you if you want to give it a password. I usually don't give it one and I don't know if that's a good/bad thing. In anycase, when you're done, you want to output the public key it generates by running this:
+It will ask you if you want to give it a password. For ease of use, you should just leave the password blank here. When you're done, you want to output the public key it generates by running this:
 
 <pre>cat /home/rails/.ssh/id_rsa.pub</pre>
 
@@ -332,21 +235,70 @@ In the application_manifest.rb, you'll specify a few things:
 
 h4. Recipes
 
-The file that is generated uses the default_stack recipe. What this means is it will install Apache, Passenger, MySQL, Rails, NTP, Cron & Postfix. Checkout vendor/plugins/moonshine/lib/moonshine/manifest/rails.rb to see the actual method. For many apps, the default will work fine.
+The file that is generated uses the default_stack recipe. What this means is it will install Apache, Passenger, Rails, NTP, Cron, Postfix and whichever database you specified in @database.yml@: MySQL, Postgres, or sqlite. For most applications, the default will work fine. Checkout vendor/plugins/moonshine/lib/moonshine/manifest/rails.rb to see the actual method if you'd prefer to customize your base stack.
 
-TODO: Add instructions for what to have in place of the default_stack if I want to use sqlite as my database (if my app is really small).
+h4. Plugins
 
-h4. Additional Packages
+[[Moonshine plugins]] allow you to easily add on to capabilities of your manifest. Here's an example of setting up SSH on an alternate port and locking the system down with iptables. First, install the plugins:
 
-If your app needs to have a package installed that hasn't been specified yet, this is the place to add it. For example, if your app uses BackgroundRB, you'd specify it here.
+<pre>
+script/plugin install git://github.com/railsmachine/moonshine_iptables.git
+script/plugin install git://github.com/railsmachine/moonshine_ssh.git
+</pre>
 
-TODO: Add example of how backgroundrb might be installed.
+Now add these lines to your application manifest:
+<pre>
+configure({
+  :ssh => { :port => 2222, :allow_users => ['rails'] },
+  :iptables => { :rules => [
+      '-A INPUT -m state --state RELATED,ESTABLISHED -j ACCEPT',
+      '-A INPUT -p icmp -j ACCEPT',
+      '-A INPUT -p tcp -m tcp --dport 25 -j ACCEPT',
+      '-A INPUT -p tcp -m tcp --dport 2222 -j ACCEPT',
+      '-A INPUT -p tcp -m tcp --dport 80 -j ACCEPT',
+      '-A INPUT -p tcp -m tcp --dport 443 -j ACCEPT',
+      '-A INPUT -s 127.0.0.1 -j ACCEPT',
+      '-A INPUT -p tcp -m tcp --dport 8000:10000 -j ACCEPT',
+      '-A INPUT -p udp -m udp --dport 8000:10000 -j ACCEPT'
+  ]}
+})
+plugin :iptables
+plugin :ssh
+recipe :iptables
+recipe :ssh
+</pre>
 
-h4. Run rake commands
+N.B. After you deploy your application with the above settings, SSH will be listening on port 2222. If you do this, be sure to update your @~/.ssh/config@ to specify the new port:
 
-You might need to run a rake command after your app has been deployed to initial things. This might be the place to add it.
+<pre>
+Host blackbox
+  Hostname 123.123.123.123
+  User rails
+  Port 2222
+</pre>
 
-TODO: Add example. Something I might want to do is do a mysql dump before I move forward... but this is just hypothetical.
+You don't need to update this until after your first deployment since it's still listening on the default SSH port until then.
+
+h4. Additional configuration
+
+The @application_packages@ method is a good place to define packages, gems, cron jobs, log rotation, mail aliases- everything you need installed and configured on the server. There are lots of examples included in the comments of that file.
+
+h4. Bootstrap rake tasks
+
+Moonshine allows you to define a rake task called moonshine:app:bootstrap that will be run after the first deployment. Create a rake file- @lib/tasks/bootstrap.rake@, for example- and add the task there:
+<pre>
+namespace :moonshine do
+  namespace :app do
+    task :bootstrap do
+      # define your bootstrap task here
+    end
+  end
+end
+</pre>
+
+h4. Bootstrap data
+
+If you need to load initial data into your application, add fixture files for this data into @db/bootstrap@
 
 h3. Capify your project
 
@@ -376,80 +328,6 @@ Once that is done, run this:
 <pre>cap deploy</pre>
 
 At this point, you should be done and your app should be live.
-
-h2. Step 3.5 - Add SSL
-
-If your site uses SSL, this next section will get you setup with it. After you've deployed your app with the self-signed method as described above, ssh into your server and generate a new certificate request:
-
-<pre>
-ssh blackbox
-sudo openssl req -new > mynewsite.csr
-</pre>
-
-It will ask you to fill in a bunch of info that will need to match the info you provide your SSL provider (such as GoDaddy). The key one that you'll want to pay attention to is Common Name. That needs to be your domain name (without the https://). For my app, i didn't include the www and I'm not sure if that makes a difference. Next lets move these to a better location:
-
-<pre>
-mkdir /home/rails/certs
-mv mynewsite.csr /home/rails/certs/mynewsite.csr
-mv privkey.pem /home/rails/certs/privkey.pem
-</pre>
-
-Once done, output your certificate request by doing this:
-
-<pre>
-cd /home/rails/certs/
-cat mynewsite.csr
-</pre>
-
-Copy that and enter it when your SSL provider asks for it.
-
-Once your SSL provider approves your SSL, they'll provide you with two files. One will be the certificate file and the second will be the certificate chain file. For godaddy, they provide a zip file that contains two files: yourdomain.com.crt & gd_bundle.crt. Save these two files in a directory called certs on your local machine. Change into that directory and copy the files to your server by running this on your local machine:
-
-<pre>
-scp * blackbox:/home/rails/certs/
-</pre>
-
-This should copy the files to /home/rails/certs/ on your server.
-
-The final step is to update config/moonshine.yml, commit it to the git repo and deploy again. Open up config/moonshine.yml and replace:
-
-<pre>
-  :ssl: 
-    :self_signed: true
-</pre>
-
-with
-
-<pre>
-:ssl: 
-  :ip: 123.123.123.123
-  :certificate_file: /home/rails/certs/yourdomain.com.crt
-  :certificate_key_file: /home/rails/certs/privkey.pem
-  :certificate_chain_file: /home/rails/certs/gd_bundle.crt
-</pre>
-
-Save & close this file. Next update your git repo.
-
-<pre>
-git add config/moonshine.yml
-git commit -m "Updated moonshine config file with SSL info"
-git push
-</pre>
-
-Now it's time to deploy but we have one more tiny step. When you were creating the certificate request, it asked you to enter a password in. Apache will ask for that password every single time it wants to restart and moonshine won't be able to enter this in for you. So we're going to remove that password from the private key. ("for more info":https://support.railsmachine.com/index.php?pg=kb.page&id=144) So log into your server & remove it by doing:
-
-<pre>
-ssh blackbox
-cd certs
-cp privkey.pem privkey.pem.bak
-openssl rsa -in privkey.pem.bak -out privkey.pem
-</pre>
-
-This will ask you to enter your password that you entered while generating the certificate request. When you're done, you're ready to deploy again:
-
-<pre>
-cap deploy
-</pre>
 
 That's it! You should be good to go now. And if you're in the market for managed hosting, particularly for your Rails apps, definitely check out "RailsMachine":http://www.railsmachine.com, creators of moonshine!
 
