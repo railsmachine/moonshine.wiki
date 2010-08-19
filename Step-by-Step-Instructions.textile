@@ -380,6 +380,7 @@ At this point, you should be done and your app should be live.
 h2. Questions
 
 * When is the default_recipe thing run? Is it when I do cap deploy:setup or cap deploy?
+** It's cap deploy
 
 * Is there a way I can get detailed outputs for errors?
 
