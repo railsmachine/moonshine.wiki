@@ -1,0 +1,177 @@
+Here is step by step directions to deploying your Rails app to a fresh Ubuntu server.
+
+h2. Step 1. Initial server setup
+
+You'll need an Ubuntu box to get started. After the basic install you'll need to run a few commands to get the box ready.
+
+Log into your server via ssh & change your root password 
+
+<pre>
+ssh root@123.123.123.123
+passwd
+</pre>
+
+Change 123.123.123.123 with the IP of your server everywhere you see it.
+
+Add a new user called rails and give it a password
+
+<pre>
+adduser rails
+</pre>
+
+Give it sudo permissions
+
+<pre>
+visudo
+</pre>
+
+And add this below "root   ALL=(ALL) ALL":
+
+<pre>
+rails   ALL=(ALL) ALL
+</pre>
+
+On your local machine:
+
+<pre>
+  ls ~/.ssh/
+</pre>
+
+If it shows you id_rsa.pub, skip this next step (which generates the ssh):
+
+<pre>
+ssh-keygen
+</pre>
+
+Next, we're going to copy your public key to your server so you can securely connect to it without having to enter your password. Again on your local machine, run:
+
+<pre>
+scp ~/.ssh/id_rsa.pub volcano:/home/rails/
+</pre>
+
+Now on your server, run this:
+
+<pre>
+mkdir /home/rails/.ssh
+mv /home/rails/id_rsa.pub /home/rails/.ssh/authorized_keys
+chown -R rails:rails /home/rails/.ssh
+chmod 700 /home/rails/.ssh
+chmod 600 /home/rails/.ssh/authorized_keys
+</pre>
+
+It's a good practice to change the SSH port for your machine so that's what we're going to do next:
+
+<pre>
+nano /etc/ssh/sshd_config
+</pre>
+
+Change "Port 22" to "Port 2222" or a different number
+
+Save your file and close it (Ctrl+X, then Y and finally press enter-key)
+
+Okay, now it's time to setup IP Table Rules. 
+
+<pre>
+nano /etc/iptables.test.rules
+</pre>
+
+In this file, enter your iptable rules. Here's a decent I got from "http://articles.slicehost.com/assets/2007/9/4/iptables.txt":http://articles.slicehost.com/assets/2007/9/4/iptables.txt. IPTables are like your firewall so all info is provided without warrantee. It's your responsibility to use it wisely.
+
+<pre>
+  *filter
+
+
+  #  Allows all loopback (lo0) traffic and drop all traffic to 127/8 that doesn't use lo0
+  -A INPUT -i lo -j ACCEPT
+  -A INPUT -i ! lo -d 127.0.0.0/8 -j REJECT
+
+
+  #  Accepts all established inbound connections
+  -A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT
+
+
+  #  Allows all outbound traffic
+  #  You can modify this to only allow certain traffic
+  -A OUTPUT -j ACCEPT
+
+
+  # Allows HTTP and HTTPS connections from anywhere (the normal ports for websites)
+  -A INPUT -p tcp --dport 80 -j ACCEPT
+  -A INPUT -p tcp --dport 443 -j ACCEPT
+
+
+  #  Allows SSH connections
+  #
+  # THE -dport NUMBER IS THE SAME ONE YOU SET UP IN THE SSHD_CONFIG FILE
+  #
+  -A INPUT -p tcp -m state --state NEW --dport 2222 -j ACCEPT
+
+
+  # Allow ping
+  -A INPUT -p icmp -m icmp --icmp-type 8 -j ACCEPT
+
+
+  # log iptables denied calls
+  -A INPUT -m limit --limit 5/min -j LOG --log-prefix "iptables denied: " --log-level 7
+
+
+  # Reject all other inbound - default deny unless explicitly allowed policy
+  -A INPUT -j REJECT
+  -A FORWARD -j REJECT
+
+  COMMIT
+</pre>
+
+Save that file and close it. Then run this:
+
+<pre>
+iptables-restore < /etc/iptables.test.rules
+iptables-save > /etc/iptables.up.rules
+</pre>
+
+Now to make this info stay when you restart the server, run:
+
+<pre>
+nano /etc/network/interfaces
+</pre>
+
+And enter a line below the "iface lo inet loopback" line, as shown below:
+
+<pre>
+  ...
+  auto lo
+  iface lo inet loopback
+  pre-up iptables-restore < /etc/iptables.up.rules
+
+  # The primary network interface
+  ...
+</pre>
+
+Save & close that file and then run:
+
+<pre>
+  /etc/init.d/ssh reload
+</pre>
+
+Now it's time to do some stuff on your local machine to make it easy to connect with your server.
+
+On your local machine, open ~/.ssh/config file with textmate or your fav text editor:
+
+<pre>
+mate ~/.ssh/config
+</pre>
+
+and add your info using the template below:
+
+<pre>
+Host blackbox
+Hostname 123.123.123.123
+User rails
+Port 2222
+</pre>
+
+Save & close that file. Now you should be able to connect to your server by just typing:
+
+<pre>ssh blackbox</pre>
+
+Don't forget to change your port number & IP as well as pick a name for your server that makes sense.
