@@ -141,6 +141,13 @@ First give your app a name (such as your_app_name), pick where the files of your
   :repository: git@github.com:username/your_app_name.git
 </pre>
 
+Note: if you are using subversion you will want to add the following:
+<pre>
+  :scm: subversion
+  :scm_username: svnuser
+  :scm_password: svnpass
+</pre>
+
 Next, if your app has directories in the public directory that need to stay persistent, uncomment this:
 
 <pre>
