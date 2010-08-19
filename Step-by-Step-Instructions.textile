@@ -1,6 +1,6 @@
 Here is step by step directions to deploying your Rails app to a fresh Ubuntu server.
 
-h2. Step 1. Initial server setup (7 minute process if you're good at copy/paste)
+h2. Step 1. Initial server setup (7min process)
 
 You'll need an Ubuntu box to get started. After the basic install you'll need to run a few commands to get the box ready.
 
