@@ -4,7 +4,7 @@ Get plugins for:
 * "ar_mailer":http://github.com/railsmachine/moonshine_ar_mailer
 * "god":http://github.com/railsmachine/moonshine_god
 * "iptables":http://github.com/railsmachine/moonshine_iptables
+* "mod_xsendfile":http://github.com/railsmachine/moonshine_xsendfile
 * "ssh":http://github.com/railsmachine/moonshine_ssh
 * "vsftpd":http://github.com/railsmachine/moonshine_vsftpd
 * "WordPress":http://github.com/railsmachine/moonshine_wordpress
-* "XSendFile":http://github.com/railsmachine/moonshine_xsendfile
