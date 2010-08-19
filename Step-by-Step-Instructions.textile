@@ -272,6 +272,25 @@ Like the comments say, if your gems depend on native packages, you need to speci
 
 Next, change Passenger & MySQL settings to suit your app & hardware. For example, on a 256MB ram box, you might lower the max_pool_size to 2 or increase it to 8 for 1GB ram server.
 
+Finally, if your app uses SSL, you'll need to set your ssl properties with something like this:
+
+<pre>
+:ssl: 
+  :ip:
+  :certificate_file:
+  :certificate_key_file:
+  :certificate_chain_file:
+  :vhost_extra:
+  :only:
+</pre>
+
+Set the :only: to true if your entire site should be ssl protected. If you are self-signing, can you can use <tt>:self_signed: true</tt> like this:
+
+<pre>
+:ssl: 
+  :self_signed: true
+</pre>
+
 h3. Edit app/manifests/application_manifest.rb
 
 In the application_manifest.rb, you'll specify a few things:
@@ -331,11 +350,7 @@ h2. Questions
 
 * When is the default_recipe thing run? Is it when I do cap deploy:setup or cap deploy?
 
-* When I put in "recipe :whatever" into the app/manifest/application_manifest.rb, is that the same as calling that method inside a file that sits somewhere in the the vendor/plugins/moonshine/lib/moonshine/manifest/rails directory?
-
 * Is there a way I can get detailed outputs for errors?
 
 * What about gems that I've got in the vendor/gems folder? Right now, my spree app fails to deploy because it requires the HAML gem 2.1.0 which is in the /vendor/gems folder but not available over the internet.
 ** One approach that works is to manually go into the config/gems.yml file and remove the gems that are in /vendors/gems/
-
-* How do I enable my site to have SSL?
