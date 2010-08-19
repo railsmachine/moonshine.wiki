@@ -1,6 +1,8 @@
-Adding a new gem to a Rails application managed by Moonshine is a three step process.
+Moonshine works with rails to get your gem dependency. In addition, it handles installing native dependencies (ie nokogiri requires libxml).
 
-h1. Rails 2
+h1. Not using bundler
+
+Adding a new gem to a Rails application managed by Moonshine is a three step process.
 
 h2. 1. Add gem to environment.rb
 
@@ -27,7 +29,7 @@ h2. 3. Deploy your application
 
 The next time you deploy your application Moonshine will ensure all gems specified in config/gems.yml are installed on your server.
 
-h1. Rails 3
+h1. Using bundler
 
 If you have a @Gemfile@ in your app, then @bundle install@ is run for you automatically during deploy. It will also take care of system dependencies of these gems.
 
@@ -40,3 +42,18 @@ def application_packages
 end
 recipe :application_packages
 </pre>
+
+h1. Native dependencies
+
+Moonshine keeps maintains a mapping of gems to native packages. You can find this in @lib/moonshine/manifest/rails/apt_gems.yml@.
+
+If you to define extra mappings, you can update this locally in your @config/moonshine.yml@:
+
+<pre>
+:apt_gems:
+  :awesomegem:
+    - awesome
+    - libawesome-dev
+</pre>
+
+If moonshine is missing mappings for publicly available gems, please "open an issue":http://github.com/railsmachine/moonshine/issues
