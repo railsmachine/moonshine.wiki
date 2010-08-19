@@ -170,8 +170,24 @@ User rails
 Port 2222
 </pre>
 
+_Don't forget to change your port number & IP as well as pick a name for your server that makes sense._
+
 Save & close that file. Now you should be able to connect to your server by just typing:
 
 <pre>ssh blackbox</pre>
 
-Don't forget to change your port number & IP as well as pick a name for your server that makes sense.
+Okay, we've got one final thing we need to get your initial server setup. That's getting your server access to your github account (which you don't need but most people have it so you should probably get one, even if it's just to contribute to open source stuff.)
+
+Once you've ssh'd into your server using the above command, generate your ssh key similar to how to you did it on your local machine:
+
+<pre>ssh-keygen</pre>
+
+It will ask you if you want to give it a password. I usually don't give it one and I don't know if that's a good/bad thing. In anycase, when you're done, you want to output the public key it generates by running this:
+
+<pre>cat /home/rails/.ssh/id_rsa.pub</pre>
+
+Copy the key that is outputted and enter it into your github account which you can usually do at: "https://github.com/account":https://github.com/account
+
+Alright, you've now completed step 1, which was getting the initial server ready.
+
+h2. Adding moonshine to your project & configuring it.
