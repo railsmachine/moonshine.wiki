@@ -10,6 +10,7 @@ Get plugins for:
 * "memcached":http://github.com/railsmachine/moonshine_memcached
 * "mod_upload_progress":http://github.com/railsmachine/moonshine_upload_progress
 * "mod_xsendfile":http://github.com/railsmachine/moonshine_xsendfile
+* "moonshine_mongodb":http://github.com/orderedlist/moonshine_mongodb
 * "resque":http://github.com/Harkins/moonshine_resque
 * "Scout":http://github.com/railsmachine/moonshine_scout
 * "sphinx":http://github.com/railsmachine/moonshine_sphinx
