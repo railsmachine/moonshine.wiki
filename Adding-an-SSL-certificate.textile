@@ -75,16 +75,6 @@ git commit -m "Updated moonshine config file with SSL info"
 git push
 </pre>
 
-Now it's time to deploy but we have one more tiny step. When you were creating the certificate request, it asked you to enter a password in. Apache will ask for that password every single time it wants to restart and moonshine won't be able to enter this in for you. So we're going to remove that password from the private key. ("for more info":https://support.railsmachine.com/index.php?pg=kb.page&id=144) So log into your server & remove it by doing:
-
-<pre>
-cd certs
-cp privkey.pem privkey.pem.bak
-openssl rsa -in privkey.pem.bak -out privkey.pem
-</pre>
-
-This will ask you to enter your password that you entered while generating the certificate request. When you're done, you're ready to deploy again:
-
 <pre>
 cap deploy
 </pre>
