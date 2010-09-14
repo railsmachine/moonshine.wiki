@@ -19,24 +19,32 @@ Save, commit, and deploy your app. That's all there is to it. If you want all re
 
 h2. Certificate from a CA
 
-To add a SSL certificate from a certificate authority, ssh into your server and generate a new certificate request:
+To add a SSL certificate from a certificate authority, ssh into your server.
 
 <pre>
-sudo openssl req -new > mynewsite.csr
+mkdir /home/rails/certs
+cd /home/rails/certs
+</pre>
+
+The utility "openssl" is used to generate the key and CSR.
+
+<pre>
+openssl genrsa -out mynewsite.key 2048
+</pre>
+
+This command generates a 2048 bit RSA private key and stores it in the file mynewsite.key.
+
+Generate a new certificate request:
+
+<pre>
+sudo openssl req -new -key mynewsite.key -out mynewsite.csr
 </pre>
 
 It will ask you to fill in a bunch of info that will need to match the info you provide your SSL provider (such as GoDaddy). The key one that you'll want to pay attention to is Common Name. That needs to be your domain name (without the https://). For my app, i didn't include the www and I'm not sure if that makes a difference. Next lets move these to a better location:
 
-<pre>
-mkdir /home/rails/certs
-mv mynewsite.csr /home/rails/certs/mynewsite.csr
-mv privkey.pem /home/rails/certs/privkey.pem
-</pre>
-
 Once done, output your certificate request by doing this:
 
 <pre>
-cd /home/rails/certs/
 cat mynewsite.csr
 </pre>
 
