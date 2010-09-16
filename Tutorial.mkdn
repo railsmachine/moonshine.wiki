@@ -61,6 +61,8 @@ Again on your local machine, run:
 
 >    rm@macbook:~$ scp ~/.ssh/id_rsa.pub rails@123.123.123.123:/home/rails/my_key.pub
 
+>    rm@macbook:~$ ssh rails@123.123.123.123
+
 Now on your server, run these:
 
 >    rails@blackbox:~$ mkdir /home/rails/.ssh
