@@ -15,6 +15,10 @@ h2. Getting Started With Moonshine
 * [[Moonshine and Capistrano]]
 * [[Migrating from Subversion to Git]]
 
+h2. Common Tasks
+
+* [[Configuring an asset host]]
+
 h2. Advanced Moonshine
 
 * [[Multistage Deployments]]
