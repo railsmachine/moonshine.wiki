@@ -20,7 +20,7 @@ Just make sure that your views use the the asset helpers, like:
  * javascript_include_tag
  * image_tag
 
-h2. DNS
+## DNS
 
 You need to setup the following A records using example.com's DNS admin:
 
