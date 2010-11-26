@@ -2,17 +2,23 @@ If you use tools like [PageSpeed](http://code.google.com/speed/page-speed/) or [
 
 For this page, we'll assume your app is example.com, that you're going to have an asset host assets.example.com, and that you use a multistage environment.
 
-h2. Rails
+## Rails
 
 This is really easy in Rails, by just updating your config/environments files.
 
-   # in config/environments/staging.rb
+    # in config/environments/staging.rb
     # Enable serving of images, stylesheets, and javascripts from an asset server
     config.action_controller.asset_host = "http://assets.staging.example.com"
 
-   # in config/environments/production.rb
+    # in config/environments/production.rb
     # Enable serving of images, stylesheets, and javascripts from an asset server
     config.action_controller.asset_host = "http://assets.example.com"
+
+Just make sure that your views use the the asset helpers, like:
+
+ * stylesheet_link_tag
+ * javascript_include_tag
+ * image_tag
 
 h2. DNS
 
@@ -23,7 +29,7 @@ You need to setup the following A records using example.com's DNS admin:
 
 These probably can be CNAME records too.
 
-h2. Moonshine
+## Moonshine
 
 It's nearly as simple to setup in moonshine. Your existing config/moonshine/staging.yml might include something like this:
 
