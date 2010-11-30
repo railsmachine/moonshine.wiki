@@ -18,7 +18,7 @@ h2. Getting Started With Moonshine
 h2. Common Tasks
 
 * [[Configuring an asset host]]
-* [[Managing Cron Jobs in Moonshine]]
+* [[Managing Cron Jobs with Moonshine]]
 
 h2. Advanced Moonshine
 
