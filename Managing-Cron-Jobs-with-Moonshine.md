@@ -56,7 +56,7 @@ Now we have task running every 8 hours with a log that will contain the timestam
 
 ## Long running cron jobs ##
 
-If you have a job that takes a while to run and may not actually finish before cron runs it again, you should use [flock](http://linux.die.net/man/1/flock).  Flock will create a temporary file and place a lock on it to prevent duplicate scripts from running that also check for that lock.
+If you have a job that takes a while to run and may not actually finish before cron runs it again, you should use [flock](http://linux.die.net/man/1/flock).  Flock will create a temporary file and place a lock on it to prevent other scripts that check that lock from running at the same time.
 
     current_path = "#{configuration[:deploy_to]}/current"
     run_with_rake = "/usr/bin/rake -f #{current_path}/Rakefile"
