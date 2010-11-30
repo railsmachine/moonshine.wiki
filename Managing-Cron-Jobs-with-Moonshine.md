@@ -1,4 +1,4 @@
-# Managing Cron Jobs in Moonshine #
+# Managing Cron Jobs with Moonshine #
 
 ## The cron Method's Arguments ##
 
