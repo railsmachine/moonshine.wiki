@@ -36,7 +36,7 @@ On the sever, the rails user would now have the following if you looked at the c
 
 This will run the `custom:task` with rake at midnight every night passing the appropriate Rails env.
 
-### Example with logging ###
+### Logging ###
 
 Logging is good to add to any cron task so that you can debug it later.  Let's add logging to the previous example and have it run every 8 hours.
 
@@ -54,7 +54,7 @@ Now we have task running every 8 hours with a log that will contain the timestam
         
 `rails_env` is a method provided in Moonshine that returns `ENV["RAILS_ENV"] || 'production'`.
 
-## Long running cron jobs ##
+### Long running jobs ###
 
 If you have a job that takes a while to run and may not actually finish before cron runs it again, you should use [flock](http://linux.die.net/man/1/flock).  Flock will create a temporary file and place a lock on it to prevent other scripts that check that lock from running at the same time.
 
@@ -65,7 +65,7 @@ If you have a job that takes a while to run and may not actually finish before c
     some_rake_task = "flock -w 0 /tmp/custom_task.lock #{run_with_rake} custom:task RAILS_ENV=#{ENV['RAILS_ENV']}"
     cron 'custom:task', :command => some_rake_task, :user => configuration[:user], :minute => 0, :hour => 0
 
-## Lengthy commands ##
+### Lengthy command arguments ###
 
 Sometimes your cron job command argument can be pretty lengthy with all the file paths and arguments.  Here is one way to clean it up a bit for easier reading/debugging.
 
