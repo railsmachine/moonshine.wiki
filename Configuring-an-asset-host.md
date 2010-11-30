@@ -4,7 +4,7 @@ For this page, we'll assume your app is example.com, that you're going to have a
 
 ## Rails
 
-This is really easy in Rails, by just updating your config/environments files.
+This is really easy in Rails. Just update your config/environments files:
 
     # in config/environments/staging.rb
     # Enable serving of images, stylesheets, and javascripts from an asset server
