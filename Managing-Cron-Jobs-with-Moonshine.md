@@ -73,11 +73,11 @@ Sometimes your cron job command argument can be pretty lengthy with all the file
     run_with_rake = "/usr/bin/rake -f #{current_path}/Rakefile"
 
     some_rake_task = [
-      "( date &&",
+      "(date &&",
       "flock -w 0 /tmp/custom_task.lock",
       "#{run_with_rake} custom:task RAILS_ENV=#{ENV['RAILS_ENV']} &&",
-      "touch #{current_path}/tmp/restart.txt",
-      ") >> #{current_path}/log/cron.custom_task.log 2>&1"
+      "touch #{current_path}/tmp/restart.txt)",
+      ">> #{current_path}/log/cron.custom_task.log 2>&1"
     ].join(' ')
     cron 'custom:task', :command => some_rake_task, :user => configuration[:user], :minute => 0, :hour => 0
 
