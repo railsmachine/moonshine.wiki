@@ -13,7 +13,7 @@ The available options are:
 * `:command` (required) - a string that contains the command that cron should execute
 * `:user` (required) - the user account that the cron job will run under
 * `:ensure` - defaults to :present.  Set to :absent to ensure that a job is removed from the server.
-* times to run the job (values are set to '*' if no time option is not defined):
+* times to run the job (**values are set to '*' by default** so not setting the `:minute` will default to running the job every minute):
   * `:minute`
   * `:hour`
   * `:weekday`
