@@ -2,6 +2,9 @@ With more recent versions, Moonshine supports doing a no-op deploy. Essentially,
 
 In this example, we're going to assume that we are working on a new Moonshine plugin for a critical application that doesn't have a staging environment called `very_important_app`. Being the dare-devils we are, we'll be testing these changes with `cap cowboy deploy` — but we'll be doing some testing in the form of no-op deploys along the way.
 
+Doing a No-Op Deploy
+***
+
 Let's say we've generated this new Moonshine plugin for the `sl` command line utility:
 
     › rails g moonshine:plugin sl    
@@ -37,7 +40,7 @@ And our `app/manifests/application_manifest.rb` looks like this:
 
 Now, we want to **test these changes without applying them**. Let's do a no-op deploy with `capistrano-cowboy`! You'll notice that Moonshine prints out **diffs of files** and any **commands it wants to run** and any **packages it wants to install**: in essence, anything that Moonshine would change during a real deploy.
 
-**IMPORTANT: Make sure it's okay to run any `after 'deploy:restart'` or `after 'deploy'` hooks in your `config/deploy.rb`, because this WILL cause them to run!**
+**IMPORTANT: Make sure it's okay to run any custom Capistrano tasks/callbacks you may use, because this WILL cause (at least some of) them to run! There is a section below on making your customer deploy tasks no-op-friendly.**
 
 *(There's more stuff after the big terminal output below, so just scroll on down!)*
 
@@ -263,3 +266,26 @@ Looks like Moonshine did just what it said it would! Now if we run `sl` on the s
     rails@very:~$ sl
 
 Works like a charm!
+
+Making Your Custom Capistrano Tasks No-Op Friendly
+***
+
+Say we have a task set to restart `god` after `deploy:restart`:
+
+    namespace :god do
+      task :restart do
+        sudo 'restart god'
+      end
+    end
+
+On a no-op, we don't want to do that though! So, we simply wrap the actions we don't want to run with a check for the no-op:
+
+    namespace :god do
+      task :restart do
+        if fetch(:noop)
+          sudo 'restart god'
+        else
+          puts "Not restarting god! (noop)"
+        end
+      end
+    end
