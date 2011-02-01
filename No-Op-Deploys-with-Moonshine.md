@@ -35,7 +35,11 @@ And our `app/manifests/application_manifest.rb` looks like this:
       recipe :application_packages
     end
 
-Now, we want to **test these changes without applying them**. Let's do a no-op deploy with `capistrano-cowboy`! You'll notice that Moonshine prints out **diffs of files** and any **commands it wants to run** and any **packages it wants to install**: in essence, anything that Moonshine would change during a real deploy. *(There's more stuff after the big terminal output below, so just scroll on down!)*
+Now, we want to **test these changes without applying them**. Let's do a no-op deploy with `capistrano-cowboy`! You'll notice that Moonshine prints out **diffs of files** and any **commands it wants to run** and any **packages it wants to install**: in essence, anything that Moonshine would change during a real deploy.
+
+**IMPORTANT: Make sure it's okay to run any `after 'deploy:restart'` or `after 'deploy'` hooks in your `config/deploy.rb`, because this WILL cause them to run!**
+
+*(There's more stuff after the big terminal output below, so just scroll on down!)*
 
     > cap cowboy noop deploy
         triggering start callbacks for `cowboy'
