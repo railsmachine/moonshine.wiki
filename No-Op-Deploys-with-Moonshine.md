@@ -16,7 +16,7 @@ We've updated `vendor/plugins/moonshine_sl/lib/sl.rb` to look like so:
     module Sl
       def sl(options = {})
         package 'sl',
-          :ensure => :installed
+          :ensure => :present
       end
     end
 
