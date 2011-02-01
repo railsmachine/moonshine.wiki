@@ -2,7 +2,7 @@ With more recent versions, Moonshine supports doing a no-op deploy. Essentially,
 
 In this example, we're going to assume that we are working on a new Moonshine plugin for a critical application that doesn't have a staging environment called `very_important_app`. Being the dare-devils we are, we'll be testing these changes with `cap cowboy deploy` — but we'll be doing some testing in the form of no-op deploys along the way.
 
-Doing a No-Op Deploy
+## Doing a No-Op Deploy
 ***
 
 Let's say we've generated this new Moonshine plugin for the `sl` command line utility:
@@ -267,7 +267,7 @@ Looks like Moonshine did just what it said it would! Now if we run `sl` on the s
 
 Works like a charm!
 
-Making Your Custom Capistrano Tasks No-Op Friendly
+## Making Your Custom Capistrano Tasks No-Op Friendly
 ***
 
 Say we have a task set to restart `god` after `deploy:restart`:
