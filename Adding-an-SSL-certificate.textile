@@ -40,7 +40,7 @@ Generate a new certificate request:
 sudo openssl req -new -key mynewsite.key -out mynewsite.csr
 </pre>
 
-It will ask you to fill in a bunch of info that will need to match the info you provide your SSL provider (such as GoDaddy). The key one that you'll want to pay attention to is Common Name. That needs to be your domain name (without the https://). For my app, i didn't include the www and I'm not sure if that makes a difference. Next lets move these to a better location:
+It will ask you to fill in a bunch of info that will need to match the info you provide your SSL provider (such as GoDaddy). The key one that you'll want to pay attention to is Common Name. That needs to be your domain name (without the https://). You don't need to include the 'www' usually. Next lets move these to a better location:
 
 Once done, output your certificate request by doing this:
 
