@@ -63,7 +63,7 @@ The final step is to update @config/moonshine.yml@, commit it to the git repo an
 <pre>
 :ssl: 
   :certificate_file: /home/rails/certs/yourdomain.com.crt
-  :certificate_key_file: /home/rails/certs/privkey.pem
+  :certificate_key_file: /home/rails/certs/mynewsite.key
   :certificate_chain_file: /home/rails/certs/gd_bundle.crt
 </pre>
 
