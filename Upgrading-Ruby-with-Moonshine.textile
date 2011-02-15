@@ -23,3 +23,9 @@ bc. namespace :ruby do
 end
 
 You can "have a look at the built-in tasks":http://github.com/railsmachine/moonshine/blob/master/lib/moonshine/capistrano_integration.rb#L335-L382 for examples.
+
+h2. Ruby 1.9 Compatibility
+
+Moonshine is based on Puppet, which "doesn't yet support 1.9":http://docs.puppetlabs.com/guides/platforms.html.
+
+bq. Puppet requires Ruby to run and currently supports Ruby version 1.8.1 to 1.8.7. Ruby 1.9.x is not yet supported.
