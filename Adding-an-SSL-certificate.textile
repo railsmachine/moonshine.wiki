@@ -78,3 +78,40 @@ git push
 <pre>
 cap deploy
 </pre>
+
+h2. Multi-stage SSL Certificates
+
+You can take advantage of the stage specific moonshine configuation files if you would like different SSL configurations on your staging and production servers. One common example is your staging server setup with self-signed certificate and a certificate from CA for production. To do this, in your rails directory:
+
+<pre>
+mkdir -p config/moonshine
+touch config/moonshine/production.yml
+touch config/moonshine/staging.yml
+</pre>
+
+Then, setup each stage as you would want in it's respective config. In this example, we want a self-signed certificate on staging. We can configure this in config/moonshine/staging.yml:
+
+<pre>
+:ssl:
+  :self_signed: true
+</pre>
+
+For production, however, we would like to use the certificate from a CA that we have. After we do the proper setup, as detailed in the previous section, we then update config/moonshine/production.yml with the following:
+
+<pre>
+:ssl: 
+  :certificate_file: /home/rails/certs/yourdomain.com.crt
+  :certificate_key_file: /home/rails/certs/mynewsite.key
+  :certificate_chain_file: /home/rails/certs/gd_bundle.crt
+</pre>
+
+Once you commited your changes to your git repository, you can deploy to apply your changes
+
+<pre>
+git add config/moonshine
+git commit -m "Added production and staging SSL configs"
+git push
+
+cap staging deploy
+cap production deploy
+</pre>
