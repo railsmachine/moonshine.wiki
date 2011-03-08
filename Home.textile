@@ -21,6 +21,7 @@ h2. Common Tasks
 * [[Configuring an asset host]]
 * [[Managing Cron Jobs with Moonshine]]
 * [[Managing Timezones with Moonshine | Managing Timezones]]
+* [[Shared Public Directories]]
 
 h2. Advanced Moonshine
 
