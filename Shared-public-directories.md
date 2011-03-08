@@ -1,4 +1,4 @@
-It's pretty common to have uploaded assets in a Rails application using [paperclip](), [attachment_fu](), [carrier_wave](), etc. One concern with having this in a deployed environment is that files would be uploaded to a directory like:
+It's pretty common to have uploaded assets in a Rails application using [paperclip](http://github.com/thoughtbot/paperclip), [attachment_fu](https://github.com/technoweenie/attachment_fu), [carrier_wave](https://github.com/jnicklas/carrierwave), etc. One concern with having this in a deployed environment is that files would be uploaded to a directory like:
 
     /srv/your_app/current/public/photos
 
@@ -22,4 +22,4 @@ Now, just deploy, and the initial `/srv/your_app/shared/photos` will be created 
 
 ### Notes
 
-While writing this up, it occurred to me specifying `:app_symlinks` should automatically create the shared directories. This would make a create patch to moonshine if someone wants to beat me to it :) - JOsh
+While writing this up, it occurred to me specifying `:app_symlinks` should automatically create the shared directories. This would make a create patch to moonshine if someone wants to beat me to it :) - Josh
