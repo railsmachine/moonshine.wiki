@@ -114,15 +114,22 @@ After specifying a gem with config.gem, run 'rake moonshine:gems' to update conf
     - libawesome-dev
 </pre>
 
-h4. Apache, Passenger, MySQL, Postgres
+h4. <a name="passenger_configuration">Passenger</a>
 
 To see all the options for these services, look at the variables in their respective ERB templates under @moonshine/lib/moonshine/manifest/rails/templates@
 
 <pre>
 :passenger:
   :version: 3.0.4 # Force passenger to remain at this version
-  :max_pool_size: 3
-  :use_global_queue: true
+  :max_pool_size: 3 # Use a maximum of 3 passenger workers
+  :use_global_queue: true # Use the global request queue
+</pre>
+
+h4. Apache, Passenger, MySQL, Postgres
+
+To see all the options for these services, look at the variables in their respective ERB templates under @moonshine/lib/moonshine/manifest/rails/templates@
+
+<pre>
 :mysql:
   :innodb_buffer_pool_size: 128M
 </pre>
