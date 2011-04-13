@@ -190,7 +190,7 @@ for example the 'production' environment, you may need to prefix the command
 with `RAILS_ENV=production` or whatever environment applies.
 
 For other configuration options, take a gander at our documentation on
-[[Configuration with Moonshine]].
+[[Configuration]].
 
 ### Editing the Application Manifest ###
 
