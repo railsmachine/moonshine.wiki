@@ -18,4 +18,4 @@ Get plugins for:
 * "ssh":http://github.com/railsmachine/moonshine_ssh  (also allows easy chrooted sftponly access)
 * "vsftpd":http://github.com/railsmachine/moonshine_vsftpd
 * "WordPress":http://github.com/railsmachine/moonshine_wordpress
-* "Solr (on Jetty)":http://github.com/marceldegraaf/moonshine_solr
+* "Solr on Jetty":http://github.com/marceldegraaf/moonshine_solr
