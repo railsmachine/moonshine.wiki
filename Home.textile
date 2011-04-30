@@ -22,6 +22,7 @@ h2. Common Tasks
 * [[Managing Cron Jobs with Moonshine]]
 * [[Managing Timezones with Moonshine | Managing Timezones]]
 * [[Shared Public Directories]]
+* [[Adding Virtual Hosts]]
 
 h2. Advanced Moonshine
 
