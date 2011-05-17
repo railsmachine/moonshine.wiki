@@ -57,7 +57,18 @@ you'll need to run the following command:
 
 Next, we're going to copy your public key to your server so you can securely
 connect to it without having to enter your password.
+
+There are two ways to accomplish this step. 
+
 Again on your local machine, run:
+
+>    rm@macbook:~$ ssh-copy-id rails@123.123.123.123
+
+Command ssh-copy-id should be available on most of modern system, but if its not, here 
+are the steps you have to take, in order to copy your public key to your server. Follow
+next 7 steps if ssh-copy-id failed or is unavailable.
+
+On your local machine, run:
 
 >    rm@macbook:~$ scp ~/.ssh/id_rsa.pub rails@123.123.123.123:/home/rails/my_key.pub
 
@@ -74,6 +85,8 @@ Now on your server, run these:
 >    rails@blackbox:~$ sudo chmod 700 /home/rails/.ssh
 >    
 >    rails@blackbox:~$ sudo chmod 600 /home/rails/.ssh/authorized_keys
+
+Now your keys should be in place.
 
 Let's make it easy to connect with your server.
 On your local machine, open `~/.ssh/config` file with any text editor
