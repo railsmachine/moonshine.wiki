@@ -16,6 +16,7 @@ Get plugins for:
 * "Scout":http://github.com/railsmachine/moonshine_scout
 * "sphinx":http://github.com/railsmachine/moonshine_sphinx
 * "ssh":http://github.com/railsmachine/moonshine_ssh  (also allows easy chrooted sftponly access)
+* "s3sync":http://github.com/bigcartel/moonshine_s3sync (allows you to use the S3Sync Ruby lib to "sync" a filesystem)
 * "vsftpd":http://github.com/railsmachine/moonshine_vsftpd
 * "WordPress":http://github.com/railsmachine/moonshine_wordpress
 * "Solr on Jetty":http://github.com/marceldegraaf/moonshine_solr
