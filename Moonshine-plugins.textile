@@ -6,7 +6,7 @@ Get plugins for:
 * "cijoe":https://github.com/railsmachine/moonshine_cijoe
 * "clarity":https://github.com/railsmachine/moonshine_clarity
 * "denyhosts":http://github.com/sborsje/moonshine_denyhosts
-* "DelayedJob:https://github.com/railsmachine/moonshine_dj
+* "DelayedJob":https://github.com/railsmachine/moonshine_dj
 * "geoip":http://github.com/railsmachine/moonshine_geoip
 * "god":http://github.com/railsmachine/moonshine_god
 * "haproxy":https://github.com/railsmachine/moonshine_haproxy
