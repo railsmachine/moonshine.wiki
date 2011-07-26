@@ -3,20 +3,36 @@
 Get plugins for:
 * "ar_mailer":http://github.com/railsmachine/moonshine_ar_mailer
 * "astrails_safe (S3 backups)":http://github.com/railsmachine/moonshine_astrails_safe
+* "cijoe":https://github.com/railsmachine/moonshine_cijoe
+* "clarity":https://github.com/railsmachine/moonshine_clarity
 * "denyhosts":http://github.com/sborsje/moonshine_denyhosts
+* "DelayedJob:https://github.com/railsmachine/moonshine_dj
 * "geoip":http://github.com/railsmachine/moonshine_geoip
 * "god":http://github.com/railsmachine/moonshine_god
+* "haproxy":https://github.com/railsmachine/moonshine_haproxy
+* "heartbeat":https://github.com/railsmachine/moonshine_heartbeat
 * "iptables":http://github.com/railsmachine/moonshine_iptables
+* "Java":https://github.com/railsmachine/moonshine_java
 * "memcached":http://github.com/railsmachine/moonshine_memcached
+* "mod_cloudflare":http://github.com/jarinudom/moonshine_cloudflare
+* "mod_porter":https://github.com/railsmachine/modporter-plugin
+* "mod_rewrite from www to no-www":https://github.com/railsmachine/moonshine_no_www
 * "mod_upload_progress":http://github.com/railsmachine/moonshine_upload_progress
 * "mod_xsendfile":http://github.com/railsmachine/moonshine_xsendfile
-* "mod_cloudflare":http://github.com/jarinudom/moonshine_cloudflare
-* "moonshine_mongodb":http://github.com/orderedlist/moonshine_mongodb
+* "MongoDB":http://github.com/orderedlist/moonshine_mongodb
+* "moxi":https://github.com/railsmachine/moonshine_moxi
+* "Multi-Master Replication Manager for MySQL":https://github.com/railsmachine/moonshine_mmm
+* "MySQL Slave":https://github.com/railsmachine/moonshine_mysql_slave
+* "MySQL Tools (maatkit, xtrabackup, mysqltuner.pl, mytop)":https://github.com/railsmachine/moonshine_mysql_tools
+* "PDFKit":https://github.com/railsmachine/moonshine_pdfkit
+* "redis":https://github.com/railsmachine/moonshine_redis
 * "resque":http://github.com/railsmachine/moonshine_resque
 * "Scout":http://github.com/railsmachine/moonshine_scout
+* "Solr on Jetty":http://github.com/marceldegraaf/moonshine_solr
 * "sphinx":http://github.com/railsmachine/moonshine_sphinx
 * "ssh":http://github.com/railsmachine/moonshine_ssh  (also allows easy chrooted sftponly access)
 * "s3sync":http://github.com/bigcartel/moonshine_s3sync (allows you to use the S3Sync Ruby lib to "sync" a filesystem to Amazon S3)
+* "syslog-ng":https://github.com/railsmachine/moonshine_syslog_ng
+* "sysctl":https://github.com/railsmachine/moonshine_sysctl
 * "vsftpd":http://github.com/railsmachine/moonshine_vsftpd
 * "WordPress":http://github.com/railsmachine/moonshine_wordpress
-* "Solr on Jetty":http://github.com/marceldegraaf/moonshine_solr
