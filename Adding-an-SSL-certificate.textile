@@ -115,3 +115,9 @@ git push
 cap staging deploy
 cap production deploy
 </pre>
+
+h2. TODO
+
+* Link to possible SSL issuers
+* Reference specific issuers's documentation and tools
+* Update recommended way of putting certificates on server (keep in version control and manage with moonshine, rather than scp)
