@@ -133,7 +133,13 @@ Now, make absolutely sure all the gems you are using are listed out in your
 `config/environment.rb` or `config/environments/*.rb` files!
 Next, run the moonshine generator to create the necessary files:
 
+For Rails 2:
+
 >    rm@macbook:~$ ruby script/generate moonshine
+
+For Rails 3:
+
+>    rm@macbook:~$ rails generate moonshine
 
 This should make an output like this:
 
@@ -191,7 +197,7 @@ keep in version control.
 For more information on how the `shared_config` system in Moonshine works,
 see [[Shared Configuration Files]].
 
-Now save the file and run:
+Now save the file and run (required only for Rails 2 projects):
 
 >    rm@macbook:~$ rake moonshine:gems
 
