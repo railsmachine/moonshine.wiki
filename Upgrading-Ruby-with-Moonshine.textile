@@ -10,7 +10,7 @@ The current options for the @:ruby:@ configuration key are:
 |@ree187@|Ruby Enterprise Edition 1.8.7-2011.02|
 |@mri@|The ruby version available in Ubuntu from @apt@|
 |@src187@|MRI 1.8.7-p249 compiled from source|
-|@src192|MRI 1.9.2-p290 compiled from source|
+|@src192@|MRI 1.9.2-p290 compiled from source|
 
 h3. Providing a Custom Ruby
 
