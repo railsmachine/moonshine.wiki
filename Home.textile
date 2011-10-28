@@ -23,6 +23,7 @@ h2. Common Tasks
 * [[Managing Timezones with Moonshine | Managing Timezones]]
 * [[Shared Public Directories]]
 * [[Adding Virtual Hosts]]
+* [[Password protection with HTTP Auth]]
 
 h2. Advanced Moonshine
 
