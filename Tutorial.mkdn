@@ -46,6 +46,10 @@ In that file, add this line below "`root   ALL=(ALL) ALL`"
 
     rails   ALL=(ALL) ALL
 
+Or optionally, if you don't want to have to enter the rails user password every time you deploy:
+
+    rails   ALL=NOPASSWD: ALL
+
 On your local machine, run:
 
 >    rm@macbook:~$ test ! -f ~/.ssh/id_rsa.pub || echo "SSH key has already been generated!"
