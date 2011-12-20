@@ -1,5 +1,5 @@
 This guide provides basic, step-by-step directions on getting Moonshine
-installed and configured for your Rails 2.x application.
+installed and configured for your Rails 2.x or 3.x application.
 We strongly recommend following these steps in order.
 
 ## Preface ##
