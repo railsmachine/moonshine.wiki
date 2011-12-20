@@ -131,10 +131,19 @@ properly so it knows what you want it to do on your server.
 
 On your local machine, go to your rails project directory and add the plugin:
 
+For Rails 2:
+
 >    rm@macbook:~$ ruby script/plugin install git://github.com/railsmachine/moonshine.git
 
-Now, make absolutely sure all the gems you are using are listed out in your
-`config/environment.rb` or `config/environments/*.rb` files!
+For Rails 3:
+
+>    rm@macbook:~$ rails plugin install git://github.com/railsmachine/moonshine.git
+
+If you are using Rails 2 with out bundler, make absolutely sure all the gems you are using 
+are listed out in your `config/environment.rb` or `config/environments/*.rb` files!
+
+If you are using bundler, it will take care of installing your gems.
+
 Next, run the moonshine generator to create the necessary files:
 
 For Rails 2:
