@@ -19,7 +19,7 @@ Get plugins for:
 * "mod_rewrite from www to no-www":https://github.com/railsmachine/moonshine_no_www
 * "mod_upload_progress":http://github.com/railsmachine/moonshine_upload_progress
 * "mod_xsendfile":http://github.com/railsmachine/moonshine_xsendfile
-* "MongoDB":http://github.com/orderedlist/moonshine_mongodb
+* "MongoDB":http://github.com/railsmachine/moonshine_mongodb
 * "moxi":https://github.com/railsmachine/moonshine_moxi
 * "Multi-Master Replication Manager for MySQL":https://github.com/railsmachine/moonshine_mmm
 * "MySQL Slave":https://github.com/railsmachine/moonshine_mysql_slave
