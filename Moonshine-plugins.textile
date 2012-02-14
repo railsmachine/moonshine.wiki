@@ -4,6 +4,7 @@ Get plugins for:
 * "ar_mailer":http://github.com/railsmachine/moonshine_ar_mailer
 * "astrails_safe (S3 backups)":http://github.com/railsmachine/moonshine_astrails_safe
 * "cijoe":https://github.com/railsmachine/moonshine_cijoe
+* "clamav":https://github.com/mcommons/moonshine_clamav
 * "clarity":https://github.com/railsmachine/moonshine_clarity
 * "denyhosts":http://github.com/sborsje/moonshine_denyhosts
 * "DelayedJob":https://github.com/railsmachine/moonshine_dj
@@ -24,6 +25,7 @@ Get plugins for:
 * "Multi-Master Replication Manager for MySQL":https://github.com/railsmachine/moonshine_mmm
 * "MySQL Slave":https://github.com/railsmachine/moonshine_mysql_slave
 * "MySQL Tools (maatkit, xtrabackup, mysqltuner.pl, mytop)":https://github.com/railsmachine/moonshine_mysql_tools
+* "NodeJS":https://github.com/bigcartel/moonshine_nodejs
 * "PDFKit":https://github.com/railsmachine/moonshine_pdfkit
 * "redis":https://github.com/railsmachine/moonshine_redis
 * "resque":http://github.com/railsmachine/moonshine_resque
@@ -32,6 +34,7 @@ Get plugins for:
 * "sphinx":http://github.com/railsmachine/moonshine_sphinx
 * "ssh":http://github.com/railsmachine/moonshine_ssh  (also allows easy chrooted sftponly access)
 * "s3sync":http://github.com/bigcartel/moonshine_s3sync (allows you to use the S3Sync Ruby lib to "sync" a filesystem to Amazon S3)
+* "statsd":https://github.com/bigcartel/moonshine_statsd
 * "syslog-ng":https://github.com/railsmachine/moonshine_syslog_ng
 * "sysctl":https://github.com/railsmachine/moonshine_sysctl
 * "vsftpd":http://github.com/railsmachine/moonshine_vsftpd
