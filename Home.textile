@@ -14,7 +14,7 @@ h2. Getting Started With Moonshine
 * [[Upgrading Ruby with Moonshine]]
 * [[Moonshine and Capistrano]]
 * [[Migrating from Subversion to Git]]
-* [[Customizing Rails Virtual Host]]
+
 
 h2. Common Tasks
 
@@ -25,6 +25,7 @@ h2. Common Tasks
 * [[Shared Public Directories]]
 * [[Adding Virtual Hosts]]
 * [[Password protection with HTTP Auth]]
+* [[Customizing Rails Virtual Host]]
 
 h2. Advanced Moonshine
 
