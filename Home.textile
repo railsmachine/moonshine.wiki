@@ -30,6 +30,7 @@ h2. Common Tasks
 
 h2. Advanced Moonshine
 
+* [[Customizing Apache environment variables]]
 * [[Multistage Deployments]]
 * [[Managing Additional Apache VirtualHosts | Managing additional Apache vhosts]]
 * [[MySQL Root User Password]]
