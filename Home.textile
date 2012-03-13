@@ -26,6 +26,7 @@ h2. Common Tasks
 * [[Adding Virtual Hosts]]
 * [[Password protection with HTTP Auth]]
 * [[Customizing Rails Virtual Host]]
+* [[Rails Asset Pipeline]]
 
 h2. Advanced Moonshine
 
