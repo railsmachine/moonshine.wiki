@@ -3,7 +3,7 @@ Rails 3.1 introduced, among other things, the asset pipeline. Read all about it 
 There are a few requirements for using asset precompilation with Moonshine:
 
  * revision  [0eeb5c6377365f8f4ace6f3a33db08e23506d553](https://github.com/railsmachine/moonshine/commit/0eeb5c6377365f8f4ace6f3a33db08e23506d553) or later of moonshine
- * a Rails 3.1+ app with assets enabled (ie `config.assets.enabled = false`)
+ * a Rails 3.1+ app with assets enabled (ie `config.assets.enabled = true`)
  * a javascript interpreter (more on this in a second)
  * @config/deploy.rb@ does not @load 'deploy/assets'@
 
