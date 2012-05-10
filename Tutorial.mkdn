@@ -322,6 +322,7 @@ following code while inside your rails app directory:
 
 Now open `config/deploy.rb` and replace its content with this:
 
+    require "bundler/capistrano"
     server "blackbox", :app, :web, :db, :primary => true
 
 **Be sure to replace blackbox with the name you give your server in your `~/.ssh/config` file.**
