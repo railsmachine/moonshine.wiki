@@ -347,13 +347,14 @@ From your rails app root, run this:
 
 >    rm@macbook:~$ cap deploy:setup
 
-You may need to apply your manifest by running this:
-
->    rm@macbook:~$ cap moonshine:apply
-
 Once that is done, run this:
 
 >    rm@macbook:~$ cap deploy
+
+Once that is done, run this:
+
+>    rm@macbook:~$ cap moonshine:apply
+
 
 That's it!
 You should be good to go now.
