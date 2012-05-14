@@ -31,6 +31,7 @@ h2. Common Tasks
 h2. Advanced Moonshine
 
 * [[Customizing Apache environment variables]]
+* [[Disable Passenger's response buffering]]
 * [[Multistage Deployments]]
 * [[Managing Additional Apache VirtualHosts | Managing additional Apache vhosts]]
 * [[MySQL Root User Password]]
