@@ -38,3 +38,5 @@ If your app needs to turn this off, it can be done through `config/moonshine.yml
 
     :passenger:
       :buffer_response: false
+
+Requires at least revision 37eb71fcdad6a318ee398dcb41dfe25db2af94e1.
