@@ -1,10 +1,22 @@
-To update Moonshine to the latest and greatest, first check to see if Moonshine is installed in your application as a Git Submodule:
+h2. The Easy Way
+
+Run:
+
+bq. @rake moonshine:update@
+
+If that rake task isn't available, we'll have to do it the hard way.
+
+h2. The Hard Way
+
+Don't worry, it's not that hard :) Moonshine is a plugin, so we update it like any other plugin.
+
+First check to see if Moonshine is installed in your application as a Git Submodule:
 
 bq. @git submodule | grep moonshine@
 
 If you see @vendor/plugins/moonshine@ in the output, then Moonshine is installed as Git submodule. If not, it's installed directly in your application's repository.
 
-h2. Updating the Moonshine Git Submodule
+h3. Updating the Moonshine Git Submodule
 
 To update the Moonshine submodule, first, enter the Moonshine plugin directory:
 
@@ -24,11 +36,12 @@ bq. @git commit vendor/plugins/moonshine -m "updating moonshine"@
 
 bq. @git push origin master #or whatever branch you're working on@
 
-h2. Updating Moonshine without Submodules
+h3. Updating Moonshine without Submodules
 
-To update a non-submodule install of Moonshine, run the following to re-install the plugin from GitHub:
+To update a non-submodule install of Moonshine, run the following to re-install the plugin from GitHub. For 
 
-bq. @ruby script/plugin install --force git://github.com/railsmachine/moonshine.git@
+bq. @script/rails plugin install --force git://github.com/railsmachine/moonshine.git@
+bq. @script/rails plugin install --force git://github.com/railsmachine/moonshine.git@
 
 You'll then want to commit and push these changes:
 
