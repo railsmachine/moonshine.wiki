@@ -32,6 +32,7 @@ h2. Commons Issues
 
 * [[DEPRECATION WARNING: class_inheritable_attribute is deprecated, please use class_attribute method instead | Deprecation warning: class inheritable attribute is deprecated, please use class attribute method instead]]
 * [[WARNING: Accessing paths using dot style as in `config.paths.app.controller` is deprecated]]
+* [[Moonshine manifests aren't being applied]]
 
 h2. Advanced Moonshine
 
