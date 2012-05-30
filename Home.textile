@@ -28,6 +28,10 @@ h2. Common Tasks
 * [[Customizing Rails Virtual Host]]
 * [[Rails Asset Pipeline]]
 
+h2. Commons Issues
+
+* [[ DEPRECATION WARNING: class_inheritable_attribute is deprecated, please use class_attribute method instead.]]
+
 h2. Advanced Moonshine
 
 * [[Customizing Apache environment variables]]
