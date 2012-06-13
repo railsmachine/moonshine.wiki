@@ -86,3 +86,29 @@ Sometimes your cron job command argument can be pretty lengthy with all the file
 If you remove a job from your manifest, Moonshine will not remove it from the server by default.  Moonshine only checks for existence of the jobs you've defined.  To remove a cron job from the server you can set `:ensure => :absent` for that job and Moonshine will remove it on the next deploy.  You can then remove the job from the manifest entirely if desired or keep it in the manifest in case you want to add that job back later.  To remove our previous example you would do the following:
 
     cron 'custom:task', :command => some_rake_task, :user => configuration[:user], :minute => 0, :hour => 0, :ensure => :absent
+
+
+## Troubleshooting ##
+
+### Duplicate Cron Jobs ###
+
+This has been observed particularly with [moonshine_scout](rails-machine-mimi2-moonshine-preparations)'s cron job:
+
+<pre># Puppet Name: cleanup_lynx_tempfiles 
+0 0 * * * find /tmp/ -name 'lynx*' -type d -delete 
+# Puppet Name: cleanup_lynx_tempfiles 
+0 0 * * * find /tmp/ -name 'lynx*' -type d -delete 
+# Puppet Name: cleanup_lynx_tempfiles 
+0 0 * * * find /tmp/ -name 'lynx*' -type d -delete 
+# Puppet Name: cleanup_lynx_tempfiles 
+0 0 * * * find /tmp/ -name 'lynx*' -type d -delete 
+# Puppet Name: cleanup_lynx_tempfiles 
+0 0 * * * find /tmp/ -name 'lynx*' -type d -delete 
+# Puppet Name: cleanup_lynx_tempfiles 
+0 0 * * * find /tmp/ -name 'lynx*' -type d -delete</pre>
+
+This has been tracked back to a bug in puppet's cron resource used by shadow_puppet `< 0.5.0`. The best way to fix is to:
+
+ * manually use `crontab -e` (or `sudo crontab -e` for root) to remove the duplicates
+ * update moonshine's dependencies:
+   * `cap <stage> ruby:install_moonshine_deps`
