@@ -34,6 +34,7 @@ h2. Commons Issues
 * [[WARNING: Accessing paths using dot style as in `config.paths.app.controller` is deprecated]]
 * [[Moonshine manifests aren't being applied]]
 * [[Assets aren't being precompiled]]
+* [[Errors like `find: '/srv/example/releases/20120712140049/public/images': No such file or directory`]]
 
 h2. Advanced Moonshine
 
