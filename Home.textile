@@ -9,12 +9,10 @@ h2. Getting Started With Moonshine
 * [[Configuring Moonshine | Configuration]]
 * [[Moonshine Plugins]]
 * [[Shared Configuration Files]]
-* [[Updating Moonshine]]
 * [[Rails 3]]
-* [[Upgrading Ruby with Moonshine]]
+* [[Rails Asset Pipeline]]
 * [[Moonshine and Capistrano]]
 * [[Migrating from Subversion to Git]]
-
 
 h2. Common Tasks
 
@@ -26,7 +24,9 @@ h2. Common Tasks
 * [[Adding Virtual Hosts]]
 * [[Password protection with HTTP Auth]]
 * [[Customizing Rails Virtual Host]]
-* [[Rails Asset Pipeline]]
+* [[Updating Moonshine]]
+* [[Updating Shadow Puppet]]
+* [[Upgrading Ruby with Moonshine]]
 
 h2. Commons Issues
 
