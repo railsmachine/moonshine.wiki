@@ -350,10 +350,6 @@ Once that is done, run this:
 
 >    rm@macbook:~$ cap deploy
 
-Once that is done, run this:
-
->    rm@macbook:~$ cap moonshine:apply
-
 
 That's it!
 You should be good to go now.
