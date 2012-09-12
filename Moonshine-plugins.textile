@@ -6,7 +6,7 @@ Get plugins for:
 * "cijoe":https://github.com/railsmachine/moonshine_cijoe
 * "clamav":https://github.com/mcommons/moonshine_clamav
 * "clarity":https://github.com/railsmachine/moonshine_clarity
-* "denyhosts":http://github.com/sborsje/moonshine_denyhosts
+* "denyhosts":https://github.com/railsmachine/moonshine_denyhosts
 * "DelayedJob":https://github.com/railsmachine/moonshine_dj
 * "geoip":http://github.com/railsmachine/moonshine_geoip
 * "god":http://github.com/railsmachine/moonshine_god
@@ -26,6 +26,7 @@ Get plugins for:
 * "MySQL Slave":https://github.com/railsmachine/moonshine_mysql_slave
 * "MySQL Tools (maatkit, xtrabackup, mysqltuner.pl, mytop)":https://github.com/railsmachine/moonshine_mysql_tools
 * "NodeJS":https://github.com/bigcartel/moonshine_nodejs
+* "Passenger Monitor":https://github.com/railsmachine/moonshine_passenger_monitor
 * "PDFKit":https://github.com/railsmachine/moonshine_pdfkit
 * "redis":https://github.com/railsmachine/moonshine_redis
 * "resque":http://github.com/railsmachine/moonshine_resque
