@@ -11,6 +11,7 @@ At this time, there's minimal configuration options for adjusting how moonshine 
 
 Then make a recipe to manage that:
 
+    recipe :postfix_configuration
     def postfix_configuration
       file '/etc/postfix/main.cf',
         :ensure => :present,
