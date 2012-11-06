@@ -13,6 +13,7 @@ h2. Getting Started With Moonshine
 * [[Rails Asset Pipeline]]
 * [[Moonshine and Capistrano]]
 * [[Migrating from Subversion to Git]]
+* [[Default Configuration]]
 
 h2. Common Tasks
 
