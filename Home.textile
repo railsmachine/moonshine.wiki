@@ -42,6 +42,7 @@ h2. Commons Issues
 h2. Advanced Moonshine
 
 * [[Customizing Apache environment variables]]
+* [[Customize Rails' Log Rotation]]
 * [[Disable Passenger's response buffering]]
 * [[Multistage Deployments]]
 * [[Managing Additional Apache VirtualHosts | Managing additional Apache vhosts]]
