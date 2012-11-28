@@ -24,7 +24,7 @@ h2. Common Tasks
 * [[Shared Public Directories]]
 * [[Adding Virtual Hosts]]
 * [[Password protection with HTTP Auth]]
-* [[Customizing Rails Virtual Host]]
+* [[Customizing default virtual host]]
 * [[Updating Moonshine]]
 * [[Updating Shadow Puppet]]
 * [[Upgrading Ruby with Moonshine]]
