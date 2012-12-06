@@ -135,12 +135,19 @@ Belong in the :passenger: section
 * :page_cache_directory: 
 * :vhost_extra: A text block appended to the end of the VirtualHost block where you can add your own rules.
 
+And the settings just for Passenger Enterprise:
+
+* :rolling_restarts: Defaults to false, but you should _really_ set it to true.
+* :max_request_time: Defaults to 0.  Be careful with this one because there appears to be a bug that kills of passenger instances as they start if they take longer to spin up than the value of this setting. I'd recommend setting it to something extreme like 120 for now (hopefully your app doesn't take 2 minutes to start up).
+* :memory_limit: Defaults to 0.  We haven't set this one in production yet, but I'd set it the absolute maximum you're comfortable running your app (like 500M).
+* :resist_deployment_errors: Defaults to false.
+* :debug_log_file: This is a great feature. It moves all the apache errors related to startup or stopped connections to a separate log file.  We've been setting this to the /srv/APPNAME/current/log/debug.log.
+
 ### Rails Log Rotation
 
 Belong in the :rails_logrotate: section
 
 * :options: "daily missingok compress delaycompress sharedscripts"
 * :postrotate: "touch /srv/APPNAME/current/tmp/restart"
-
 
 
