@@ -2,7 +2,7 @@ Moonshine tries to provide a good default for your Apache virtual host. You can 
 
 Here's an example where we store the extra configuration in a template, tell moonshine to use it. In `app/manifest/application_manifest.rb`:
 
-<pre>class ApplicationManifest < BaseManifest
+<pre>class ApplicationManifest &lt; BaseManifest
 
  configure :passenger => { :vhost_extra => template('app/manifests/templates/vhost_extras.erb') }
 
