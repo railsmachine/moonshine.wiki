@@ -25,7 +25,7 @@ Get plugins for:
 * "Multi-Master Replication Manager for MySQL":https://github.com/railsmachine/moonshine_mmm
 * "MySQL Slave":https://github.com/railsmachine/moonshine_mysql_slave
 * "MySQL Tools (maatkit, xtrabackup, mysqltuner.pl, mytop)":https://github.com/railsmachine/moonshine_mysql_tools
-* "NodeJS":https://github.com/bigcartel/moonshine_nodejs
+* "NodeJS":https://github.com/railsmachine/moonshine_nodejs
 * "Passenger Monitor":https://github.com/railsmachine/moonshine_passenger_monitor
 * "PDFKit":https://github.com/railsmachine/moonshine_pdfkit
 * "redis":https://github.com/railsmachine/moonshine_redis
