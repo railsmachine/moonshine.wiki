@@ -92,6 +92,7 @@ Belong in the :mysql: section
 * :disable_slow_query_log: false
 * :log_slow_queries: /var/log/mysql/slow_queries.log
 * :long_query_time: 5
+* :bind_address: 127.0.0.1
 * :extra: This is a big text block you can add any other configuration options you might want to.
 
 ### SSL
