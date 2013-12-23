@@ -27,8 +27,8 @@ Belong in the :apache: section:
 * :server_limit: 16
 * :timeout: 300
 * :trace_enable: 'On'
-* :gzip: false
-* :gzip_types: ['text/html', 'text/plain', 'text/xml', 'text/css', 'application/x-javascript', 'application/javascript'] (this should be a YAML array, but easier to list it this way here)
+* :gzip: true
+* :gzip_types: ['text/html', 'text/plain', 'text/xml', 'text/css', 'text/javascript', 'text/json', 'application/x-javascript', 'application/javascript', 'application/json'] (this should be a YAML array, but easier to list it this way here)
 * :htpasswd:
 * :users:
 * :envvars: This should be an array of keys and values.
