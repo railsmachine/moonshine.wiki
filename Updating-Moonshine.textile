@@ -41,7 +41,6 @@ h3. Updating Moonshine without Submodules
 To update a non-submodule install of Moonshine, run the following to re-install the plugin from GitHub. For 
 
 bq. @script/rails plugin install --force git://github.com/railsmachine/moonshine.git@
-bq. @script/rails plugin install --force git://github.com/railsmachine/moonshine.git@
 
 You'll then want to commit and push these changes:
 
