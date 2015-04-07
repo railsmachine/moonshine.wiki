@@ -12,7 +12,14 @@ The current options for the @:ruby:@ configuration key are:
 |@src187@|MRI 1.8.7-p249 compiled from source|
 |@src192@|MRI 1.9.2-p290 compiled from source|
 |@src193@|MRI 1.9.3-p392 compiled from source|
-|@src193falcon@|MRI 1.9.3-p327 compiled from source with falcon patch|
+|@src193railsexpress@|MRI 1.9.3-p547 compiled from source with falcon and additional patches|
+|@src193falcon@|alias for src193railsexpress|
+|@src200@|MRI 2.0.0-p598 compiled from source|
+|@src200railsexpress@|MRI 2.0.0-p598 compiled from source with falcon and additional patches|
+|@src21@|MRI 2.1.5 compiled from source|
+|@src21railsexpress@|MRI 2.1.5 compiled from source with falcon and additional patches|
+|@brightbox193@|Ubuntu-optimized MRI 1.9.3 from Brightbox|
+|@brightbox21@|Ubuntu-optimized MRI 2.1.x from Brightbox|
 
 h3. Providing a Custom Ruby
 
