@@ -15,7 +15,7 @@ Get plugins for:
 * "iptables":https://github.com/railsmachine/moonshine_iptables
 * "Java":https://github.com/railsmachine/moonshine_java
 * "memcached":https://github.com/railsmachine/moonshine_memcached
-* "mod_cloudflare":https://github.com/jarinudom/moonshine_cloudflare
+* "mod_cloudflare":https://github.com/jarinudom/moonshine_cloudflare (correctly set request.remote_ip when you're using CloudFlare)
 * "mod_porter":https://github.com/railsmachine/modporter-plugin
 * "mod_rewrite from www to no-www":https://github.com/railsmachine/moonshine_no_www
 * "mod_upload_progress":https://github.com/railsmachine/moonshine_upload_progress
