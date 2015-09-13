@@ -17,8 +17,8 @@ The current options for the @:ruby:@ configuration key are:
 |@src200@|MRI 2.0.0-p598 compiled from source|
 |@src200railsexpress@|MRI 2.0.0-p598 compiled from source with falcon and additional patches|
 |@src21@|MRI 2.1.5 compiled from source|
+|@src22@|MRI 2.2.3 compiled from source|
 |@src21railsexpress@|MRI 2.1.5 compiled from source with falcon and additional patches|
-|@src22@|MRI 2.2.3 |
 |@brightbox193@|Ubuntu-optimized MRI 1.9.3 from Brightbox|
 |@brightbox21@|Ubuntu-optimized MRI 2.1.x from Brightbox|
 
